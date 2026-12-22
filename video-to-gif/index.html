@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to GIF</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+	<h1>Video to GIF</h1>
+	<p>Files stay on this computer.</p>
+</header>
+
+<input type="file" id="file" accept="video/*,.mov,.mkv,.m4v" multiple hidden>
+
+<button type="button" id="drop" class="drop">
+	<strong>Drop videos here</strong>
+	<span>or click to choose. Several clips are joined into one GIF.</span>
+</button>
+<p id="message" class="message" role="alert" hidden></p>
+
+<main id="editor" hidden>
+	<section class="work" aria-label="Clips">
+		<div class="screen"><video id="video" muted playsinline preload="auto"></video></div>
+
+		<div class="trim">
+			<button type="button" id="play">Play</button>
+			<div class="track" id="track">
+				<div class="span" id="span"></div>
+				<div class="head" id="head"></div>
+				<input type="range" id="start" min="0" step="0.01" aria-label="Clip start">
+				<input type="range" id="end" min="0" step="0.01" aria-label="Clip end">
+			</div>
+			<output id="times"></output>
+		</div>
+
+		<ol id="clips" class="clips"></ol>
+		<button type="button" id="add">Add another video</button>
+	</section>
+
+	<form id="settings" class="settings">
+		<label>Width
+			<select id="width">
+				<option value="240">240 px</option>
+				<option value="360">360 px</option>
+				<option value="480" selected>480 px</option>
+				<option value="640">640 px</option>
+				<option value="800">800 px</option>
+				<option value="0">Original</option>
+			</select>
+		</label>
+		<label>Frame rate
+			<select id="fps">
+				<option value="8">8 fps</option>
+				<option value="12" selected>12 fps</option>
+				<option value="15">15 fps</option>
+				<option value="20">20 fps</option>
+				<option value="25">25 fps</option>
+			</select>
+		</label>
+		<label>Speed
+			<select id="speed">
+				<option value="0.5">0.5×</option>
+				<option value="1" selected>1×</option>
+				<option value="1.5">1.5×</option>
+				<option value="2">2×</option>
+				<option value="4">4×</option>
+			</select>
+		</label>
+		<label>Quality
+			<select id="quality">
+				<option value="high">High</option>
+				<option value="balanced" selected>Balanced</option>
+				<option value="small">Smallest file</option>
+			</select>
+		</label>
+		<label class="check"><input type="checkbox" id="loop" checked> Loop forever</label>
+		<p id="summary" class="summary"></p>
+		<button type="submit" id="make" class="primary">Make GIF</button>
+		<div id="working" class="working" hidden>
+			<progress id="progress" max="1" value="0" aria-label="Conversion progress"></progress>
+			<span id="status"></span>
+			<button type="button" id="cancel">Cancel</button>
+		</div>
+	</form>
+
+	<section id="result" class="result" aria-label="Finished GIF" hidden>
+		<img id="gif" alt="The finished GIF">
+		<div>
+			<p id="info"></p>
+			<a id="save" class="primary">Save GIF</a>
+		</div>
+	</section>
+</main>
+
+<script src="encoder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

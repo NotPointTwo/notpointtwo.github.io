@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>German Vocab — 10 Random Words</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Wörter <span>German Vocab</span></h1>
+      <p class="sub">10 random common words. Open a card's panel for declensions or participles. Articles are coloured: <b class="g-der">der</b> · <b class="g-die">die</b> · <b class="g-das">das</b>.</p>
+      <div class="controls">
+        <button id="new-list" class="primary">New list</button>
+        <label class="toggle">
+          <input type="checkbox" id="quiz-mode">
+          <span>Quiz mode</span>
+        </label>
+      </div>
+    </header>
+
+    <ol id="word-list" class="word-list" aria-live="polite"></ol>
+
+    <footer>
+      <span id="pool-size"></span>
+    </footer>
+  </main>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

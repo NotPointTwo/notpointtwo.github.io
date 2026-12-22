@@ -1,6 +1,10 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8123"], "port": 8123 }
+    { "name": "site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8123"], "port": 8123 },
+    { "name": "lab", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8124", "--directory", "lab"], "port": 8124 },
+    { "name": "japanese-vocab", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8125", "--directory", "../japanese-vocab"], "port": 8125 },
+    { "name": "german-vocab", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8126", "--directory", "german-vocab"], "port": 8126 },
+    { "name": "video-to-gif", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8127", "--directory", "video-to-gif"], "port": 8127 }
   ]
 }
