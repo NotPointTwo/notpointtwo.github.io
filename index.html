@@ -7,8 +7,8 @@
 	<meta name="description" content="Portfolio of Jonathan Yim.">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/style.css?v=16">
+	<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css?v=33">
 </head>
 <body>
 
@@ -17,9 +17,12 @@
 		<div class="nav-item">
 			<a href="#projects" data-stop="projects">Projects</a>
 			<div class="nav-menu">
-				<a href="#proj-1" data-sub="proj-1">Project one</a>
-				<a href="#proj-2" data-sub="proj-2">Project two</a>
-				<a href="#proj-3" data-sub="proj-3">Project three</a>
+				<a href="#proj-1" data-sub="proj-1">Vertical Green Wall System</a>
+				<a href="#proj-2" data-sub="proj-2">3D Printed Building Block</a>
+				<a href="#proj-3" data-sub="proj-3">Classic EV Conversion</a>
+				<a href="#proj-4" data-sub="proj-4">Passive Folding Speaker</a>
+				<a href="#proj-5" data-sub="proj-5">Trading Card Accessories</a>
+				<a href="#proj-6" data-sub="proj-6">Camera Accessories</a>
 			</div>
 		</div>
 		<div class="nav-item">
@@ -31,127 +34,284 @@
 			</div>
 		</div>
 		<a href="#contact" data-stop="contact">Contact</a>
+		<a href="#resume" data-resume aria-controls="resume" aria-expanded="false">Resume</a>
 	</nav>
 
-	<!-- Fixed stage. Layers stack in DOM order: hero, then purple, blue, red on top.
-	     Each band is a folder-shaped pane drawn by js/main.js; scrolling sweeps it up the screen. -->
+	<!-- Resume: a grey page that sweeps in from the right over everything when Resume is clicked. -->
+	<section class="resume" id="resume" aria-label="Resume" aria-hidden="true">
+		<div class="resume-inner">
+			<button class="back resume-close" type="button">&times; Close</button>
+			<p class="eyebrow">Resume</p>
+			<h2>Jonathan Yim</h2>
+			<p>A one-line summary of who you are and what you do. <a href="#">Download PDF</a></p>
+
+			<h3>Experience</h3>
+			<ul class="entries">
+				<li><span class="when">2024 – now</span><span><strong>Role title</strong>, Company<br>A line about what you did there.</span></li>
+				<li><span class="when">2021 – 2024</span><span><strong>Role title</strong>, Company<br>A line about what you did there.</span></li>
+			</ul>
+
+			<h3>Education</h3>
+			<ul class="entries">
+				<li><span class="when">2016 – 2020</span><span><strong>Degree</strong>, University</span></li>
+			</ul>
+
+			<h3>Skills</h3>
+			<p>Skill one · Skill two · Skill three · Skill four</p>
+		</div>
+	</section>
+
+	<!-- Fixed stage. Photo strips stand side by side against the left edge; scrolling sweeps each
+	     one's colour out to the right behind a slanted edge, filling the page.
+	     Order of sweeping: the rightmost strip (Projects) first, then Photography, then Contact.
+	     Strips further left are drawn on top, so they come later in the markup. -->
 	<div class="stage">
 
 		<section class="layer hero" id="hero">
 			<div class="content">
-				<p class="eyebrow">Portfolio</p>
 				<h1>Jonathan Yim</h1>
-				<p class="lede">Designer and developer. Scroll to see more.</p>
+				<p class="lede">Product design engineer</p>
 			</div>
 		</section>
 
-		<section class="layer band" id="projects" data-band="purple">
-			<svg class="shape" aria-hidden="true"><path /></svg>
+		<section class="layer band" id="projects" aria-label="Projects">
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<div class="content">
-				<p class="eyebrow">01 · Projects</p>
 				<h2>Projects.</h2>
-				<p>A line or two introducing the kind of work you do. Pick a project from the folders below.</p>
+				<p>A line or two introducing the kind of work you do. Pick a project to open it.</p>
+				<div class="cards">
+					<!-- Placeholder images: put an <img> inside each .thumb to use a real picture. -->
+					<button class="card" type="button" aria-controls="proj-1"><span class="thumb"><img src="img/projects/green-wall.jpg" alt="" width="800" height="600"></span><span class="card-title">Vertical Green Wall System</span><span class="card-meta">2024</span></button>
+					<button class="card" type="button" aria-controls="proj-2"><span class="thumb"><img src="img/projects/building-block.jpg" alt="" width="800" height="600"></span><span class="card-title">3D Printed Building Block</span><span class="card-meta">2023</span></button>
+					<button class="card" type="button" aria-controls="proj-3"><span class="thumb"><img src="img/projects/ev-dashboard.jpg" alt="" width="800" height="600"></span><span class="card-title">Classic EV Conversion</span><span class="card-meta">Ongoing</span></button>
+					<button class="card" type="button" aria-controls="proj-4"><span class="thumb"><img src="img/projects/folding-speaker.jpg" alt="" width="800" height="600"></span><span class="card-title">Passive Folding Speaker</span><span class="card-meta">2023</span></button>
+					<button class="card" type="button" aria-controls="proj-5"><span class="thumb"><img src="img/projects/mtg-tokens.jpg" alt="" width="800" height="600"></span><span class="card-title">Trading Card Accessories</span><span class="card-meta">2025</span></button>
+					<button class="card" type="button" aria-controls="proj-6"><span class="thumb"><img src="img/projects/nikon-f2.jpg" alt="" width="800" height="600"></span><span class="card-title">Camera Accessories</span><span class="card-meta">2026</span></button>
+				</div>
 			</div>
 		</section>
 
-		<!-- Projects sub-folders: orange folders that rise from behind the folder below once the section is showing. -->
-		<section class="layer subs" id="projects-subs" data-for="projects" aria-label="Projects">
-			<svg class="shape" aria-hidden="true"><path /></svg>
-			<svg class="shape" aria-hidden="true"><path /></svg>
-			<svg class="shape" aria-hidden="true"><path /></svg>
-			<button class="sub-tab" type="button" aria-controls="proj-1">Project one</button>
-			<button class="sub-tab" type="button" aria-controls="proj-2">Project two</button>
-			<button class="sub-tab" type="button" aria-controls="proj-3">Project three</button>
-			<!-- Placeholder images, one per folder: put an <img> inside each to use a real picture. -->
-			<span class="sub-thumb" aria-hidden="true"></span>
-			<span class="sub-thumb" aria-hidden="true"></span>
-			<span class="sub-thumb" aria-hidden="true"></span>
-			<div class="content sub-panel" id="proj-1" role="region" aria-label="Project one">
-				<button class="back" type="button">&larr; Back</button>
-				<p class="eyebrow">Project · 2026</p>
-				<h2>Project one</h2>
-				<p>A short description of the project: what it is, what you did and what came of it. Add images or links here.</p>
-				<p><a href="#">View project</a></p>
+		<!-- Projects sub-pages: six thinner strips beside the Projects page, one per project, that sweep open the same way. -->
+		<section class="layer subs" data-for="projects" aria-label="Projects">
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<div class="content sub-panel" id="proj-1" role="region" tabindex="-1" aria-label="Vertical Green Wall System">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2024</p>
+				<h2>Vertical Green Wall System</h2>
+				<p>Vertical greenery in its current state cannot provide the benefits it claims to bestow on cities. While capable of reducing extreme temperature fluctuations by 50% and improving local air quality and reducing cooling requirements by up to 70%, these systems do not have the long-term viability in cities like Singapore.</p>
+				<p>This project, in collaboration with Chen Wa Landscape, reduces the long-term maintenance costs of these installations. As my undergraduate capstone project, this multi-term project involved deep research into the field and the experiences of the users conducting maintenance.</p>
+				<p>Identifying user safety, equipment constraints and excessive manpower, we developed a green wall system comprised of modular units and an accompanying robot. Our system reduced the maintenance time by 50%, reduced the number of workers required for safe conditions to 2 and eliminated the need to work at height.</p>
+				<p>As the hardware lead for the project, I developed a novel interlocking mechanism which isolated all electronics to the robot. This eliminated the need for electrical systems in the wall units, improving weather resistance and long-term durability.</p>
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/green-wall/robot.jpg" alt="The full-height prototype robot, a tall aluminium gantry frame, in the workshop" width="900" height="1200" style="--r: 0.75">
+						<img data-src="img/projects/green-wall/overview.jpg" alt="Illustration of the system: a worker controls the robot beside a wall of modular plant units" width="900" height="1200" style="--r: 0.75">
+						<img data-src="img/projects/green-wall/lobby.jpg" alt="A green wall of modular units beside a glass-fronted building entrance" width="1400" height="743" style="--r: 1.884">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/green-wall/lock-cad.jpg" alt="CAD model of the servo-driven interlocking mechanism" width="483" height="427" style="--r: 1.131">
+						<img data-src="img/projects/green-wall/anim-mechanism.webp" alt="Looping close-up of a servo-driven mechanism on the green wall prototype" width="540" height="720" style="--r: 0.75">
+						<img data-src="img/projects/green-wall/lift.jpg" alt="A worker on a scissor lift tending an existing tall green wall" width="900" height="1350" style="--r: 0.6667">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/green-wall/ladder.jpg" alt="A worker in a safety harness on a ladder maintaining a green wall" width="900" height="1350" style="--r: 0.6667">
+						<img data-src="img/projects/green-wall/sketch.jpg" alt="Concept sketch of a robotic gantry, plant panels and mounting frame on a building facade" width="934" height="868" style="--r: 1.076">
+						<img data-src="img/projects/green-wall/model.jpg" alt="Green 3D printed model of the frame, planter unit and wall mount" width="1081" height="802" style="--r: 1.348">
+					</div>
+				</div>
+				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-2" role="region" aria-label="Project two">
-				<button class="back" type="button">&larr; Back</button>
-				<p class="eyebrow">Project · 2025</p>
-				<h2>Project two</h2>
-				<p>A short description of the project: what it is, what you did and what came of it. Add images or links here.</p>
-				<p><a href="#">View project</a></p>
+			<div class="content sub-panel" id="proj-2" role="region" tabindex="-1" aria-label="3D Printed Building Block">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023</p>
+				<h2>3D Printed Building Block</h2>
+				<p>The way we construct our buildings is ripe for innovation. 3D printing offers opportunities to streamline building construction through processes like on-site fabrication of originally prefabricated structures. This project, in collaboration with Dyson, explores how a 3D printed next-generation building unit might look like.</p>
+				<p>I designed my unit intending to reduce the slip planes between both individual units and print layers. Each unit prints without supports and clicks into place without fasteners or adhesives. Numerous rounds of destructive testing and iterative design were conducted to identify weaknesses and reinforce stress points.</p>
+				<p>When assembled into a tripod-like structure, the assembly of 40x40x40mm blocks were capable of handling the load of an adult human, placing it in the top 5 of the design competition.</p>
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/building-block/block.jpg" alt="CAD render of a single interlocking building block" width="1137" height="1073" style="--r: 1.06">
+						<img data-src="img/projects/building-block/anim-load-test.webp" alt="Load test: a person stands on a tripod-like structure assembled from the printed blocks" width="480" height="853" style="--r: 0.5627">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/building-block/printed-blocks.jpg" alt="A pile of 3D printed blocks, with two orange ones among the dark green" width="1081" height="811" style="--r: 1.333">
+						<img data-src="img/projects/building-block/beam-studio.jpg" alt="Printed blocks clicked together into a long beam, held in one hand" width="1071" height="1431" style="--r: 0.7484">
+					</div>
+				</div>
+				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-3" role="region" aria-label="Project three">
-				<button class="back" type="button">&larr; Back</button>
-				<p class="eyebrow">Project · 2024</p>
-				<h2>Project three</h2>
-				<p>A short description of the project: what it is, what you did and what came of it. Add images or links here.</p>
-				<p><a href="#">View project</a></p>
+			<div class="content sub-panel" id="proj-3" role="region" tabindex="-1" aria-label="Classic EV Conversion">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · Ongoing</p>
+				<h2>Classic EV Conversion</h2>
+				<p>Electric Vehicles (EVs) are well-suited for urban commutes. With embodied carbon being an increasing concern, this project by Classic Motor Works reduces the embodied carbon associated by converting classic vehicles into EVs.</p>
+				<p>Supporting the project, I designed the dashboard for the development kit. As a plug-and-play system, the dashboard prioritises ease of assembly, troubleshooting and installation. 3D printing was used to create the dashboards for these kits, with one delivered to the United States within 3 months of correspondence.</p>
+				<p>Development is ongoing, with other vehicles planned for conversion kits. Each kit can be installed in a day with tools available to most workshops.</p>
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/ev-conversion/dashboard.jpg" alt="The 3D printed dashboard unit beside the original pair of analogue gauges" width="1200" height="900" style="--r: 1.333">
+						<img data-src="img/projects/ev-conversion/wood-finish.jpg" alt="A finished dashboard unit in glossy burr wood, in front of a matching gauge panel" width="1200" height="900" style="--r: 1.333">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/ev-conversion/electronics.jpg" alt="The dashboard unit opened up, showing relays, circuit boards and wiring" width="1200" height="992" style="--r: 1.21">
+						<img data-src="img/projects/ev-conversion/demo.jpg" alt="People discussing the converted red classic car with its bonnet open" width="787" height="1352" style="--r: 0.5821">
+						<img data-src="img/projects/ev-conversion/workshop.jpg" alt="A drive unit being craned into the front of a red classic car in the workshop" width="900" height="1200" style="--r: 0.75">
+					</div>
+				</div>
+				<button class="back" type="button">&larr; Back to Projects</button>
+			</div>
+			<div class="content sub-panel" id="proj-4" role="region" tabindex="-1" aria-label="Passive Folding Speaker">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023</p>
+				<h2>Passive Folding Speaker</h2>
+				<p>Cheap electronic waste remains a significant challenge in recycling. Mixed use of plastics, metals and everything in-between necessitates the use of intense mechanical or chemical efforts, in direct contrast to the concept of recycling. Cheap electronics like speakers are often sent to landfills, where pollutants in their construction leech into the earth.</p>
+				<p>This folding horn speaker provides an alternative to low-cost speakers, using the concept of a horn to amplify the speaker already existing in our phones. Intended as a souvenir made from recycled materials, it’s designed to be injection moulded from 3D printed waste. Utilising DFMA principles, the part count is reduced to 3 with joints built into the geometry of the part.</p>
+				<p>Roughly the dimensions of a modern smartphone when folded, the horn provides a new lease of life for plastic waste like failed 3D prints. The final prototype was donated to the Singapore University of Technology and Design for course reference.</p>
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/folding-speaker/in-use.jpg" alt="The folding horn speaker opened out, with a phone playing music standing in it" width="1200" height="1237" style="--r: 0.9701">
+						<img data-src="img/projects/folding-speaker/assembly.jpg" alt="Two hands fitting the blue folding side into the dark green panel" width="1300" height="975" style="--r: 1.333">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/folding-speaker/pocket.jpg" alt="The folded speaker being slipped into a jeans pocket" width="900" height="1200" style="--r: 0.75">
+						<img data-src="img/projects/folding-speaker/folded.jpg" alt="The speaker folded flat, held in one hand to show how thin it is" width="1048" height="706" style="--r: 1.484">
+					</div>
+				</div>
+				<button class="back" type="button">&larr; Back to Projects</button>
+			</div>
+			<div class="content sub-panel" id="proj-5" role="region" tabindex="-1" aria-label="Trading Card Accessories">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2025</p>
+				<h2>Trading Card Accessories</h2>
+				<h3>Magic The Gathering Tokens</h3>
+				<p>MTG is one of the oldest and deepest trading card games. With an ever-expanding list of gameplay interactions, players often resort to dice and other household items to represent game objects. This can quickly become overwhelming as coins, cups and peanuts become part of the board state.</p>
+				<p>These cards enhance gameplay for all players, allowing them to better represent in-game interactions. Manufactured with a multi-material printer, the cards leverage the non-stick interaction between PETG and PLA to maintain legible hard-wearing symbols and the required geometry.</p>
+				<p>The cards have seen extensive use in my playgroup, and will see further revisions and explorations through alternative methods like laser engraving.</p>
+				<!-- Loaded by main.js when the page is opened (data-src). --r is each picture's width / height. -->
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/mtg-tokens/anim-cad.webp" alt="CAD animation of the token card being built up feature by feature" width="480" height="330" style="--r: 1.455">
+						<img data-src="img/projects/mtg-tokens/anim-front.webp" alt="Turning the dials on the front of a token card to change its numbers" width="480" height="270" style="--r: 1.778">
+						<img data-src="img/projects/mtg-tokens/anim-back.webp" alt="Fitting a paper name label into the back of a token card" width="480" height="270" style="--r: 1.778">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/mtg-tokens/in-play.jpg" alt="A stack of token cards on the table during a game, beside dice and a life counter" width="900" height="1350" style="--r: 0.6667">
+						<img data-src="img/projects/mtg-tokens/deck-box.jpg" alt="A token card stored in a deck box behind a deck of cards" width="900" height="1350" style="--r: 0.6667">
+						<img data-src="img/projects/mtg-tokens/stack.jpg" alt="A fanned stack of token cards seen from above" width="900" height="900" style="--r: 1">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/mtg-tokens/front.jpg" alt="The front of a token card, with its name label and three number dials" width="900" height="900" style="--r: 1">
+						<img data-src="img/projects/mtg-tokens/back.jpg" alt="The back of a token card, with the label clip removed" width="900" height="900" style="--r: 1">
+					</div>
+				</div>
+				<h3>Cube Deck Box</h3>
+				<p>Many players double-sleeve their cards to protect them, cases that easily handle double or triple sleeved cards are uncommon. For formats like commander, with a 100 card deck size, options are either too small or too large.</p>
+				<p>This locking case is designed to perfectly fit double-sleeved decks for the commander format, featuring a dial on the bottom that locks the top case during transport.</p>
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/deck-box/closed.jpg?v=2" alt="The yellow cube deck box closed on a wooden desk, with a card showing through its window" width="900" height="1200" style="--r: 0.75">
+						<img data-src="img/projects/deck-box/anim-cad.webp" alt="CAD animation of the deck box" width="480" height="594" style="--r: 0.8081">
+						<img data-src="img/projects/deck-box/anim-open.webp" alt="Hands opening the deck box" width="480" height="486" style="--r: 0.9877">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/deck-box/open.jpg" alt="The deck box open in two halves, with a deck of cards inside" width="1200" height="900" style="--r: 1.333">
+						<img data-src="img/projects/deck-box/dial.jpg" alt="Fingers turning the dial in the base of the deck box" width="900" height="1200" style="--r: 0.75">
+					</div>
+				</div>
+				<button class="back" type="button">&larr; Back to Projects</button>
+			</div>
+			<div class="content sub-panel" id="proj-6" role="region" tabindex="-1" aria-label="Camera Accessories">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2026</p>
+				<h2>Camera Accessories</h2>
+				<h3>Nikon F2 Meter Retrofit</h3>
+				<p>The experience a tool offers is paramount to what we create. Film photography has seen a resurgence in the past few years, with companies like Pentax and Kodak offering products built on yesteryear’s technology. While these modern film cameras offer the niceties we have grown accustomed to, old cameras like this 1970’s Nikon F2 still function despite their degraded electronics.</p>
+				<p>This project replaces the damaged DP11 light meter of the Nikon F2 with a 3D printed shell and mount for a separate, modern meter from TTartisan. The form of the shell uses the original plate and aims to look as close to the original form of the camera.</p>
+				<p>The meter can be removed for battery replacement or a cleaner look, with all functions of the camera unaffected. Further work might include more deeply integrating the meter into the finder, coupling the meter’s dials with the camera.</p>
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/nikon-f2/camera.jpg" alt="Black Nikon F2 film camera with the 3D printed shell and modern light meter fitted" width="767" height="797" style="--r: 0.9624">
+						<img data-src="img/projects/nikon-f2/anim-cad.webp" alt="CAD animation of the replacement meter shell and mount" width="480" height="503" style="--r: 0.9543">
+						<img data-src="img/projects/nikon-f2/anim-meter.webp" alt="The light meter in use on the Nikon F2" width="480" height="480" style="--r: 1">
+					</div>
+				</div>
+				<h3>Sigma FP Viewfinder</h3>
+				<p>The Sigma FP was envisioned as a modular full-frame camera, having accessories that allow users to build a camera suited to their needs. Out of the box, the Sigma lacks a viewfinder, relying on its rear screen for composing photos.</p>
+				<p>This project adds a magnified and shaded eyepiece to the camera, allowing for use in harsh sunlight. Its design allows it to print without supports while optimising for strength. It features a tool-free detachable design, with a built in eye-cap that swings out of the way when in use.</p>
+				<div class="gallery">
+					<div class="gallery-row">
+						<img data-src="img/projects/sigma-fp/mounted.jpg" alt="The green 3D printed viewfinder fitted to the back of a Sigma FP" width="1100" height="825" style="--r: 1.333">
+						<img data-src="img/projects/sigma-fp/anim-cad.webp" alt="CAD animation of the Sigma FP viewfinder" width="480" height="499" style="--r: 0.9619">
+						<img data-src="img/projects/sigma-fp/detached.jpg" alt="The viewfinder removed, standing beside the camera with its screen on" width="800" height="1067" style="--r: 0.7498">
+					</div>
+					<div class="gallery-row">
+						<img data-src="img/projects/sigma-fp/screen.jpg" alt="The viewfinder sitting to one side, leaving part of the camera screen in view" width="1100" height="825" style="--r: 1.333">
+						<img data-src="img/projects/sigma-fp/hood.jpg" alt="The viewfinder seen from the side that faces the camera screen" width="800" height="1067" style="--r: 0.7498">
+						<img data-src="img/projects/sigma-fp/prototypes.jpg" alt="Earlier prototype parts in white and grey" width="1100" height="825" style="--r: 1.333">
+					</div>
+				</div>
+				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
 		</section>
 
-		<section class="layer band" id="photography" data-band="blue">
-			<svg class="shape" aria-hidden="true"><path /></svg>
+		<section class="layer band" id="photography" aria-label="Photography">
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<div class="content">
-				<p class="eyebrow">02 · Photography</p>
 				<h2>Photography.</h2>
-				<p>A line or two about your photography. Pick a collection from the folders below.</p>
+				<p>A line or two about your photography. Pick a collection to open it.</p>
+				<div class="cards">
+					<button class="card" type="button" aria-controls="photo-1"><span class="thumb"></span><span class="card-title">Portraits</span></button>
+					<button class="card" type="button" aria-controls="photo-2"><span class="thumb"></span><span class="card-title">Landscapes</span></button>
+					<button class="card" type="button" aria-controls="photo-3"><span class="thumb"></span><span class="card-title">Street</span></button>
+				</div>
 			</div>
 		</section>
 
-		<!-- Photography sub-folders: orange folders that rise from behind the folder below once the section is showing. -->
-		<section class="layer subs" id="photography-subs" data-for="photography" aria-label="Photography">
-			<svg class="shape" aria-hidden="true"><path /></svg>
-			<svg class="shape" aria-hidden="true"><path /></svg>
-			<svg class="shape" aria-hidden="true"><path /></svg>
-			<button class="sub-tab" type="button" aria-controls="photo-1">Portraits</button>
-			<button class="sub-tab" type="button" aria-controls="photo-2">Landscapes</button>
-			<button class="sub-tab" type="button" aria-controls="photo-3">Street</button>
-			<!-- Placeholder images, one per folder: put an <img> inside each to use a real picture. -->
-			<span class="sub-thumb" aria-hidden="true"></span>
-			<span class="sub-thumb" aria-hidden="true"></span>
-			<span class="sub-thumb" aria-hidden="true"></span>
-			<div class="content sub-panel" id="photo-1" role="region" aria-label="Portraits">
-				<button class="back" type="button">&larr; Back</button>
-				<p class="eyebrow">Photography</p>
+		<section class="layer subs" data-for="photography" aria-label="Photography">
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<div class="content sub-panel" id="photo-1" role="region" tabindex="-1" aria-label="Portraits">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Photography">&larr;</button>Photography</p>
 				<h2>Portraits</h2>
 				<div class="photos"><span></span><span></span><span></span></div>
-				<p>A sentence about this collection. Replace the grey boxes with your photos.</p>
+				<p>A sentence about this collection. Replace the boxes with your photos.</p>
+				<button class="back" type="button">&larr; Back to Photography</button>
 			</div>
-			<div class="content sub-panel" id="photo-2" role="region" aria-label="Landscapes">
-				<button class="back" type="button">&larr; Back</button>
-				<p class="eyebrow">Photography</p>
+			<div class="content sub-panel" id="photo-2" role="region" tabindex="-1" aria-label="Landscapes">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Photography">&larr;</button>Photography</p>
 				<h2>Landscapes</h2>
 				<div class="photos"><span></span><span></span><span></span></div>
-				<p>A sentence about this collection. Replace the grey boxes with your photos.</p>
+				<p>A sentence about this collection. Replace the boxes with your photos.</p>
+				<button class="back" type="button">&larr; Back to Photography</button>
 			</div>
-			<div class="content sub-panel" id="photo-3" role="region" aria-label="Street">
-				<button class="back" type="button">&larr; Back</button>
-				<p class="eyebrow">Photography</p>
+			<div class="content sub-panel" id="photo-3" role="region" tabindex="-1" aria-label="Street">
+				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Photography">&larr;</button>Photography</p>
 				<h2>Street</h2>
 				<div class="photos"><span></span><span></span><span></span></div>
-				<p>A sentence about this collection. Replace the grey boxes with your photos.</p>
+				<p>A sentence about this collection. Replace the boxes with your photos.</p>
+				<button class="back" type="button">&larr; Back to Photography</button>
 			</div>
 		</section>
 
-		<section class="layer band" id="contact" data-band="red">
-			<svg class="shape" aria-hidden="true"><path /></svg>
+		<section class="layer band" id="contact" aria-label="Contact">
+			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<div class="content">
-				<p class="eyebrow">03 · Contact</p>
-				<h2>Let's talk.</h2>
+				<h2>Let's Talk.</h2>
 				<p><a class="big-link" href="mailto:yjonathan98@gmail.com">yjonathan98@gmail.com</a></p>
 				<ul class="links">
 					<li><a href="https://github.com/NotPointTwo">GitHub</a></li>
 					<li><a href="#">LinkedIn</a></li>
 				</ul>
-				<p class="small">&copy; 2026 Jonathan Yim</p>
+				<p class="small">&copy; 2026 Jonathan Yim. All rights reserved.<br>
+					All photographs on this site are by Jonathan Yim unless credited otherwise, and may not be copied, reproduced or used without written permission.</p>
 			</div>
 		</section>
 
 	</div>
 
-	<!-- Gives the page its scroll length; height is set by js/main.js. -->
+	<!-- Gives the page its scroll length; height is set by main.js. -->
 	<div class="track" aria-hidden="true"></div>
 
-	<script src="js/main.js?v=16"></script>
+	<script src="js/main.js?v=34"></script>
 </body>
 </html>
