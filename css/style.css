@@ -41,9 +41,12 @@ a { color: inherit; }
 
 /* ---------- Stage and layers ---------- */
 
+/* As tall as the screen with a phone's address bar tucked away, so nothing shifts as the bar comes and goes. */
 .stage {
 	position: fixed;
-	inset: 0;
+	inset: 0 0 auto;
+	height: 100vh;
+	height: 100lvh;
 	overflow: hidden;
 }
 
@@ -95,13 +98,20 @@ a { color: inherit; }
 /* Sub-page text sits above the sub-strips, which are stacked with z-index by main.js. */
 /* Each sub-page is a full-screen scrolling page of its own; main.js pads it to sit beside the strips.
    Its text fades out just below the nav, and its scrolling never passes on to the site behind. */
-.sub-panel {
-	z-index: 20;
+.sub-panel,
+.reel {
 	inset: 0;
 	max-width: none;
-	overscroll-behavior: contain;
 	-webkit-mask-image: linear-gradient(transparent var(--fade), #000 calc(var(--fade) + 16px));
 	mask-image: linear-gradient(transparent var(--fade), #000 calc(var(--fade) + 16px));
+}
+
+.sub-panel {
+	z-index: 20;
+	bottom: auto;
+	height: 100vh;
+	height: 100dvh;
+	overscroll-behavior: contain;
 }
 
 	.sub-panel:focus { outline: none; }
@@ -114,12 +124,22 @@ a { color: inherit; }
 body.sub-open { overflow: hidden; }
 body.sub-open .shape .fill { pointer-events: none; }
 
+/* Fills the whole screen behind the name; its own background is the page's off-white. */
+.backdrop {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+}
+
 .hero .content { overflow: visible; max-height: none !important; }
 
 .lede {
 	margin-top: 1.2rem;
 	font-size: 1.15em;
-	color: var(--muted);
+	color: var(--ink);
 }
 
 /* ---------- Cards that open sub-pages ---------- */
@@ -130,6 +150,11 @@ body.sub-open .shape .fill { pointer-events: none; }
 	gap: 1rem;
 	margin-top: 1.8rem;
 }
+
+/* Projects and Photography: a light headline with the page name close beneath it. */
+#projects h2,
+#photography h2 { margin-bottom: 0.5rem; font-weight: 400; letter-spacing: 0; }
+.subtitle { font-size: clamp(0.95rem, 1.65vw, 1.3rem); line-height: 1.2; }
 
 /* Projects: six cards, so two even rows of three (three rows of two on a phone). */
 #projects .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -203,20 +228,6 @@ body.sub-open .shape .fill { pointer-events: none; }
 
 	.back-arrow:hover { transform: translateX(-3px); }
 
-.photos {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 11rem));
-	gap: 0.6rem;
-	margin-bottom: 0.9rem;
-}
-
-	.photos span {
-		aspect-ratio: 4 / 3;
-		border: 2px solid currentColor;
-		border-radius: 4px;
-		background: rgba(255, 255, 255, 0.16);
-	}
-
 /* Project gallery: rows of pictures sharing one height, each as wide as its shape needs (--r).
    It runs wider than the text, which keeps its usual line length. */
 
@@ -228,7 +239,7 @@ body.sub-open .shape .fill { pointer-events: none; }
 
 .gallery-row { display: flex; gap: 0.8rem; margin-bottom: 0.8rem; }
 
-	.gallery img {
+	.gallery img, .gallery video {
 		flex: var(--r) 1 0;
 		min-width: 0;
 		height: auto;
@@ -238,7 +249,82 @@ body.sub-open .shape .fill { pointer-events: none; }
 	}
 
 	/* A picture on its own keeps a sensible size rather than filling the page. */
-	.gallery img:only-child { flex: 0 1 27rem; }
+	.gallery :only-child { flex: 0 1 27rem; }
+
+/* ---------- Photography ---------- */
+
+/* The Photography page is taller than the screen. It isn't scrolled by itself: main.js moves it
+   along with the site's own scroll. */
+.reel { overflow: hidden; }
+
+/* Scattered photos, none cropped. Every size and position is a percentage, so the
+   arrangement keeps its shape on any screen; phones have an arrangement of their own. */
+.collage {
+	position: relative;
+	aspect-ratio: 1 / var(--h);
+}
+
+	.collage img {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		width: var(--w);
+		height: auto;
+		border-radius: 4px;
+		background: rgba(255, 255, 255, 0.08);
+	}
+
+/* Until it is opened, the collage is cut off at the bottom of the window and fades into the page
+   there. main.js sets --from (where the fade starts), --cut (where the collage is cut off) and
+   --under (closes up the page's bottom padding, so the arrow can sit near the edge). */
+.fold {
+	position: relative;
+	max-width: 90rem;
+	margin: 1.8rem 0 var(--under, 0px);
+	height: var(--cut);
+	overflow: hidden;
+}
+
+	/* .tall holds the full height for a moment while the photos fade out again. */
+	.fold.open,
+	.fold.tall { height: auto; margin-bottom: 0; }
+
+	/* The photos themselves fade out; opening the fold brings the faded part back. */
+	.fold .collage {
+		--fade-end: calc(var(--from) + (var(--cut) - var(--from)) * 0.8);
+		-webkit-mask-image: linear-gradient(#000 var(--from), rgb(0 0 0 / var(--shown)) var(--fade-end));
+		mask-image: linear-gradient(#000 var(--from), rgb(0 0 0 / var(--shown)) var(--fade-end));
+		transition: --shown 0.6s ease;
+	}
+
+	.fold.open .collage { --shown: 1; }
+
+@property --shown { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.fold-open {
+	position: absolute;
+	left: calc(50% - 1.6rem);
+	top: calc(var(--cut) - 3.2rem);
+	width: 3.2rem;
+	height: 3.2rem;
+	padding: 0.8rem;
+	color: inherit;
+	background: var(--bg);
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, opacity 0.3s ease;
+}
+
+	.fold.open .fold-open { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+	.fold-open:hover { background: var(--fg); color: var(--bg); transform: translateY(3px); }
+	.fold-open svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.fold-close { display: none; margin: 2.4rem auto 0; }
+
+	.fold.open .fold-close { display: block; }
+
+.collage:focus { outline: none; }
 
 /* ---------- Contact ---------- */
 
@@ -290,7 +376,7 @@ body.sub-open .shape .fill { pointer-events: none; }
 	body.resume-open { overflow: hidden; }
 
 .resume-inner {
-	max-width: 46rem;
+	max-width: 52rem;
 	padding: calc(var(--pad) * 2 + 24px) var(--pad) var(--pad);
 	opacity: 0;
 	transform: translateX(24px);
@@ -317,18 +403,40 @@ body.sub-open .shape .fill { pointer-events: none; }
 
 .entries { list-style: none; }
 
-	.entries li {
+	.entries > li {
 		display: grid;
-		grid-template-columns: 8.5rem 1fr;
+		grid-template-columns: 11rem 1fr;
 		gap: 1rem;
 		padding: 0.7rem 0;
 		border-top: 1px solid rgba(22, 22, 22, 0.25);
 	}
 
 	.entries .when { opacity: 0.75; }
+	.entries .role { font-style: italic; }
+
+.points { padding-left: 1.1rem; list-style: disc; }
+	.points li { margin-top: 0.3rem; }
+	.entries > li > .points { padding-left: 1.1rem; }
+	.entries > li > .points li:first-child { margin-top: 0; }
+
+.resume-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.resume-inner > .resume-close:last-child { margin: 2.4rem 0 0; }
+
+/* Fades the text out before it runs under the nav. */
+.resume::before {
+	content: "";
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: block;
+	height: calc(var(--pad) + 44px);
+	margin-bottom: calc(-1 * (var(--pad) + 44px));
+	background: linear-gradient(rgb(168, 175, 182) 65%, rgba(168, 175, 182, 0));
+	pointer-events: none;
+}
 
 @media (max-width: 600px) {
-	.entries li { grid-template-columns: 1fr; gap: 0.2rem; }
+	.entries > li { grid-template-columns: 1fr; gap: 0.2rem; }
 }
 
 /* ---------- Nav ---------- */
@@ -412,8 +520,9 @@ body.sub-open .shape .fill { pointer-events: none; }
 	#projects .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	/* One picture per line on a phone. */
 	.gallery-row { display: block; margin: 0; }
-	.gallery img { display: block; width: 100%; margin-bottom: 0.8rem; }
-	.photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.gallery img, .gallery video { display: block; width: 100%; margin-bottom: 0.8rem; }
+	.collage { aspect-ratio: 1 / var(--mh); }
+	.collage img { left: var(--mx); top: var(--my); width: var(--mw); }
 }
 
 .track { width: 1px; }

@@ -6,8 +6,8 @@
 	The rightmost strip (Projects) goes first, then Photography, then Contact; the
 	photos stay standing beside each page.
 
-	Projects (six) and Photography (three) have thinner strips beside their page,
-	which sweep open the same way into sub-pages.
+	Projects has six thinner strips beside its page, which sweep open the same way
+	into sub-pages. Photography shows the top of a long collage; its arrow opens the rest, and scrolling then moves through the photos before carrying on to Contact.
 
 	Each sweep is a timed animation: crossing a page's trigger point plays it
 	through to the end (scrolling back plays it in reverse).
@@ -31,14 +31,13 @@
 		// Photo strips: each standing strip shows a vertical slice of a photo, and its page
 		// takes that photo's dominant colour. Stacked-sheets palette before: moss rgb(105, 132, 78),
 		// navy rgb(1, 71, 112), clay rgb(176, 132, 107).
-		contact:     { i: 0, colour: 'rgb(64, 104, 40)', photo: 'img/forest.jpg?v=2', trigger: 2.35 },   // forest green
-		photography: { i: 1, colour: 'rgb(84, 106, 122)', photo: 'img/harbour.jpg?v=2', trigger: 1.35 }, // harbour slate
-		projects:    { i: 2, colour: 'rgb(30, 78, 86)', photo: 'img/machine.jpg?v=2', trigger: 0.35 }  // dark teal of the photo's bracket (was anodised blue rgb(38, 58, 140))
+		contact:     { i: 0, colour: 'rgb(64, 104, 40)', photo: 'img/forest.jpg?v=3', trigger: 1.86 },   // forest green
+		photography: { i: 1, colour: 'rgb(84, 106, 122)', photo: 'img/harbour.jpg?v=3', trigger: 1.14 }, // harbour slate
+		projects:    { i: 2, colour: 'rgb(30, 78, 86)', photo: 'img/machine.jpg?v=3', trigger: 0.42 }  // dark teal of the photo's bracket (was anodised blue rgb(38, 58, 140))
 	};
 
 	// Sub-page strips, left to right, a few shades of their page's colour.
 	// Before: projects rgb(196, 102, 24) / rgb(232, 170, 84) / rgb(242, 204, 140),
-	// photography rgb(158, 40, 30) / rgb(226, 104, 80) / rgb(240, 176, 156).
 	var SUBS = {
 		projects: [
 			{ colour: 'rgb(18, 52, 58)' },    // deep teal, lightening to the right
@@ -47,17 +46,22 @@
 			{ colour: 'rgb(105, 152, 159)' },
 			{ colour: 'rgb(140, 180, 186)' },
 			{ colour: 'rgb(176, 206, 210)' }  // palest teal
-		],
-		photography: [
-			{ colour: 'rgb(54, 72, 86)' },    // deep slate
-			{ colour: 'rgb(122, 142, 156)' }, // light slate
-			{ colour: 'rgb(176, 190, 200)' }  // pale slate
 		]
 	};
 
-	// Where each nav link scrolls to (in viewport heights).
-	var STOPS = { hero: 0, projects: 1, photography: 2, contact: 3 };
-	var END = 3;
+	// Where each nav link scrolls to (in viewport heights, not counting the photo collage).
+	// Every page has the same room to spare, so a stray scroll doesn't leave it: the next page opens
+	// 0.42 of a screen further on (its trigger, above), and this one closes 0.3 back. Over that 0.42
+	// the next page's strip leans out as a warning.
+	var STOPS = { hero: 0, projects: 0.72, photography: 1.44, contact: 2.16 };
+	var END = 2.16;
+	var reelH = 0; // extra scroll (px) spent moving through the collage, from the Photography stop
+
+	function stopY(stop) { return STOPS[stop] * H + (STOPS[stop] > STOPS.photography ? reelH : 0); }
+	// How far through the collage the page is scrolled, in px.
+	function reelY() { return clamp(window.scrollY - stopY('photography'), 0, reelH); }
+	// Scroll position in viewport heights; it holds still while the collage goes by.
+	function progress() { return (window.scrollY - reelY()) / H; }
 
 	function q(sel, root) { return (root || document).querySelector(sel); }
 
@@ -68,7 +72,8 @@
 			squig: q('.squiggle', svg),
 			edge: q('.edge', svg),
 			cfg: cfg,
-			t: 0 // swing progress, 0 = standing, 1 = open
+			t: 0,   // swing progress, 0 = standing, 1 = open
+			hint: 0 // how far it leans out ahead of opening, 0 to 1
 		};
 	}
 
@@ -100,6 +105,8 @@
 
 	var hero = q('.hero .content');
 	var track = q('.track');
+	var reel = q('.reel');
+	var fold = q('.fold', reel);
 	var navLinks = document.querySelectorAll('.nav a[data-stop]');
 	var W, H, G, running = false, last = 0;
 
@@ -152,7 +159,7 @@
 		node.style.left = left + 'px';
 		node.style.top = top + 'px';
 		node.style.width = Math.max(200, W - left - G.pad) + 'px';
-		node.style.maxHeight = (H - top - G.pad) + 'px';
+		node.style.maxHeight = (Math.min(H, window.innerHeight) - top - G.pad) + 'px';
 	}
 
 	// A sub-page fills the whole screen, padded so its text sits beside the strips.
@@ -162,8 +169,49 @@
 		node.style.setProperty('--fade', (G.pad + 24) + 'px');
 	}
 
+	// The page's scroll length: a screen per page, plus whatever of the collage doesn't fit on screen.
+	function measureReel() {
+		reelH = Math.max(0, reel.scrollHeight - reel.clientHeight);
+		track.style.height = (H * (END + 1) + reelH) + 'px';
+	}
+
+	// The folded collage fills the window down to the arrow, which sits at the bottom of the screen
+	// whatever its size. Photos fade out over the last part: below the first row (the photos along
+	// the top edge), or lower on tall screens, where there is room to show more.
+	function placeFold() {
+		var row = 0;
+		fold.querySelectorAll('.collage img').forEach(function(img) {
+			if (img.offsetTop < 2) row = Math.max(row, img.offsetWidth * img.getAttribute('height') / img.getAttribute('width'));
+		});
+		var screenH = Math.min(H, window.innerHeight);
+		var gap = Math.min(G.pad, 24); // space under the arrow
+		var cut = Math.max(120, screenH - fold.offsetTop - gap);
+		var from = Math.max(Math.min(row, cut - 110), cut - screenH * 0.4);
+		fold.style.setProperty('--from', f(from) + 'px');
+		fold.style.setProperty('--cut', f(cut) + 'px');
+		fold.style.setProperty('--under', f(gap - G.pad) + 'px');
+	}
+
+	// The home page's background video: a tall version for upright screens, a wide one otherwise.
+	// It plays only while it can be seen, and stays a still picture for anyone who asks for less motion.
+	var backdrop = q('.backdrop');
+	var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+	function pickBackdrop() {
+		var file = 'img/home/cad-' + (W > H ? 'wide' : 'tall');
+		if (backdrop.dataset.file === file) return;
+		backdrop.dataset.file = file;
+		backdrop.poster = file + '.jpg?v=4'; // raise the number when the video is re-made
+		if (!calm.matches) backdrop.src = file + '.mp4?v=4';
+	}
+	function runBackdrop() {
+		var seen = layers[0].t < 1 && !resumeOpen && !calm.matches;
+		if (seen && backdrop.paused) {
+			var started = backdrop.play();
+			if (started) started.catch(function() {}); // blocked (e.g. low power mode): the still picture stays
+		} else if (!seen && !backdrop.paused) backdrop.pause();
+	}
+
 	function layout() {
-		track.style.height = (window.innerHeight * (END + 1)) + 'px';
 		var box = q('.stage').getBoundingClientRect();
 		W = box.width;
 		H = box.height;
@@ -200,11 +248,15 @@
 			g.lean = Math.min(PEEK_DEG * Math.PI / 180, Math.atan(room / H)) / (Math.PI / 2);
 		});
 
-		layers.forEach(function(l) { place(l.content, l.textLeft); });
+		layers.forEach(function(l) { (l.content === reel ? placePanel : place)(l.content, l.textLeft); });
 		place(hero, layers[0].R + G.pad * 1.5); // right of the rightmost strip
 		// Name and description sit in the upper third, at the left beside the strips.
 		hero.style.top = Math.max(G.pad * 2 + 24, H * 0.14) + 'px';
 		hero.style.bottom = '';
+
+		placeFold();
+		measureReel();
+		pickBackdrop();
 
 		draw();
 		kick();
@@ -215,16 +267,18 @@
 	// straightens out as it leaves the right side, so the strip starts and the page
 	// ends with an upright edge. lean tips the top out a little (hover).
 	var SLANT_DEG = 35; // tilt of the moving edge mid-sweep, from upright (was 24)
-	function sweepPath(L, R, e, lean) {
+	// hint (px) is how far the edge already leans out before setting off; the sweep absorbs it.
+	function sweepPath(L, R, e, lean, hint) {
 		var S = H * Math.tan(SLANT_DEG * Math.PI / 180);
 		var top = R + (W + S + 2 - R) * e;
 		var foot = top - S * Math.sin(Math.PI * e);
-		top += H * Math.tan((lean || 0) * Math.PI / 2);
+		top += H * Math.tan((lean || 0) * Math.PI / 2) + (hint || 0) * (1 - e);
+		foot += (hint || 0) * 0.3 * (1 - e);
 		return 'M' + f(L) + ' -1L' + f(top) + ' -1L' + f(foot) + ' ' + f(H + 1) + 'L' + f(L) + ' ' + f(H + 1) + 'Z';
 	}
 
-	function drawStrip(s, t, lean) {
-		s.fill.setAttribute('d', sweepPath(s.L, s.R, ease(t), lean));
+	function drawStrip(s, t, lean, hint) {
+		s.fill.setAttribute('d', sweepPath(s.L, s.R, ease(t), lean, hint));
 		s.svg.classList.toggle('strip-rest', t === 0);
 	}
 
@@ -237,8 +291,13 @@
 
 	function draw() {
 		layers.forEach(function(l) {
-			drawStrip(l, l.t, 0);
+			// At its furthest the hint stops well short of the page's content.
+			drawStrip(l, l.t, 0, l.hint * (G.w + G.pad * 0.7) * 0.6);
 			fadeIn(l.content, l.t);
+			if (l.content === reel && l.t > 0) {
+				loadCollage();
+				reel.scrollTop = reelY();
+			}
 		});
 		groups.forEach(function(g) {
 			var n = g.subs.length;
@@ -265,7 +324,7 @@
 	function step(now) {
 		var dt = last ? Math.min(now - last, 50) : 16;
 		last = now;
-		var p = window.scrollY / H;
+		var p = progress();
 		var moving = false;
 
 		var behind = layers.filter(function(l) { return l.t !== (p >= l.cfg.trigger ? 1 : 0); }).length;
@@ -286,6 +345,7 @@
 			}
 			if (l.t !== (p >= l.cfg.trigger ? 1 : 0)) moving = true;
 		});
+		if (stepHints(p, dt)) moving = true;
 
 		groups.forEach(function(g) { if (stepGroup(g, dt)) moving = true; });
 		lock();
@@ -298,7 +358,26 @@
 		} else {
 			running = false;
 			last = 0;
+			runBackdrop();
+			runClips();
+			settle();
 		}
+	}
+
+	// Between one page's stop and the next page's trigger, the next page's strip leans out in step
+	// with the scroll (smoothed, so a mouse wheel's jumps don't show), and settles back if reversed.
+	function stepHints(p, dt) {
+		var moving = false;
+		layers.forEach(function(l, i) {
+			var prev = layers[i - 1];
+			var from = prev ? STOPS[prev.el.id] : STOPS.hero;
+			var target = !prev || prev.t > 0.9 ? smooth(from + 0.05, l.cfg.trigger, p) : 0;
+			var gap = target - l.hint;
+			if (Math.abs(gap) < 0.003) { l.hint = target; return; }
+			l.hint += gap * (1 - Math.exp(-dt / 90));
+			moving = true;
+		});
+		return moving;
 	}
 
 	function stepGroup(g, dt) {
@@ -368,7 +447,91 @@
 			img.src = img.dataset.src;
 			img.removeAttribute('data-src');
 		});
+		panel.querySelectorAll('video[data-src]').forEach(function(clip) {
+			clip.poster = clip.dataset.poster;
+			// Anyone who asks for less motion gets the still picture and a play button instead.
+			if (calm.matches) { clip.controls = true; clip.preload = 'none'; }
+			clip.src = clip.dataset.src;
+			clip.removeAttribute('data-src');
+		});
 	}
+
+	// A sub-page's animations play only while it is open.
+	function runClips() {
+		groups.forEach(function(g) {
+			g.subs.forEach(function(sub, j) {
+				var seen = g.open === j && !resumeOpen;
+				sub.panel.querySelectorAll('video[src]').forEach(function(clip) {
+					if (!seen) { if (!clip.paused) clip.pause(); }
+					else if (clip.paused && !calm.matches) {
+						var started = clip.play();
+						if (started) started.catch(function() { clip.controls = true; }); // blocked: offer a play button
+					}
+				});
+			});
+		});
+	}
+
+	// Collage photos download as they come within about a screen of view, once Photography first opens.
+	var collageLoading = false;
+	function loadCollage() {
+		if (collageLoading) return;
+		collageLoading = true;
+		var seen = new IntersectionObserver(function(entries) {
+			entries.forEach(function(en) {
+				if (!en.isIntersecting) return;
+				en.target.src = en.target.dataset.src;
+				en.target.removeAttribute('data-src');
+				seen.unobserve(en.target);
+			});
+		}, { root: reel, rootMargin: '100% 0px' });
+		reel.querySelectorAll('img[data-src]').forEach(function(img) { seen.observe(img); });
+	}
+
+	// The arrow opens the collage to its full length. Left folded, scrolling carries on to Contact.
+	var foldTimer, stillTimer, lastScroll = 0;
+	var foldWhenStill = false; // Show less was clicked: fold once back at the top
+
+	function openFold() {
+		clearTimeout(foldTimer);
+		foldWhenStill = false;
+		fold.classList.remove('tall');
+		fold.classList.add('open');
+		measureReel();
+		q('.collage').focus({ preventScroll: true });
+		kick();
+	}
+
+	// Fold back to the top of the collage without moving the visitor from the page they are on.
+	function closeFold(inView) {
+		var p = progress();
+		foldWhenStill = false;
+		fold.classList.remove('open');
+		measureReel();
+		window.scrollTo(0, inView ? stopY('photography') : p * H + (p > STOPS.photography ? reelH : 0));
+		if (inView) {
+			// Let the photos fade before they are cut off.
+			fold.classList.add('tall');
+			foldTimer = setTimeout(function() { fold.classList.remove('tall'); measureReel(); }, 600);
+			q('.fold-open').focus({ preventScroll: true });
+		}
+		kick();
+	}
+
+	// Once scrolling and sweeping have both stopped, fold the collage if its page has been left
+	// (covered by Contact, or swept closed). Doing it any earlier would cut a scroll short.
+	function settle() {
+		if (running || !fold.classList.contains('open') || performance.now() - lastScroll < 180) return;
+		var photo = layers[1], contact = layers[2];
+		if (foldWhenStill) closeFold(true);
+		else if (photo.t === 0 || contact.t === 1) closeFold(false);
+	}
+
+	q('.fold-open').addEventListener('click', openFold);
+	q('.fold-close').addEventListener('click', function() {
+		foldWhenStill = true;
+		goTo('photography', true);
+	});
 
 	function openSub(g, j) {
 		if (g.band.t < 1 || g.open === j) return;
@@ -423,6 +586,13 @@
 		else groups.forEach(closeSub);
 	});
 
+	// The page showing at this scroll position.
+	function pageAt(p) {
+		var page = 'hero';
+		layers.forEach(function(l) { if (p >= l.cfg.trigger) page = l.el.id; });
+		return page;
+	}
+
 	function updateNav(p) {
 		// The menu takes the text colour of whichever page is showing on top.
 		var fg = INK;
@@ -435,12 +605,8 @@
 		if (resumeOpen) fg = INK; // on the light grey resume page
 		document.body.style.setProperty('--nav-fg', fg);
 
-		var nearest = null, best = Infinity;
-		for (var k in STOPS) {
-			var d = Math.abs(STOPS[k] - p);
-			if (d < best) { best = d; nearest = k; }
-		}
-		navLinks.forEach(function(a) { a.classList.toggle('active', !resumeOpen && a.dataset.stop === nearest); });
+		var page = pageAt(p);
+		navLinks.forEach(function(a) { a.classList.toggle('active', !resumeOpen && a.dataset.stop === page); });
 		resumeLink.classList.toggle('active', resumeOpen);
 		groups.forEach(function(g) {
 			g.subs.forEach(function(sub, j) {
@@ -452,7 +618,7 @@
 
 	function goTo(stop, smoothScroll) {
 		if (!(stop in STOPS)) return;
-		window.scrollTo({ top: STOPS[stop] * H, behavior: smoothScroll ? 'smooth' : 'auto' });
+		window.scrollTo({ top: stopY(stop), behavior: smoothScroll ? 'smooth' : 'auto' });
 	}
 
 	navLinks.forEach(function(a) {
@@ -509,13 +675,12 @@
 		resumeLink.setAttribute('aria-expanded', open);
 		document.body.classList.toggle('resume-open', open);
 		if (open) {
+			resume.scrollTop = 0;
 			history.replaceState(null, '', '#resume');
 			setTimeout(function() { if (resumeOpen) q('.resume-close').focus({ preventScroll: true }); }, 600);
 		} else if (restoreHash) {
 			// Back to whichever page is showing underneath.
-			var p = Math.round(window.scrollY / H), stop = 'hero';
-			for (var k in STOPS) if (STOPS[k] === p) stop = k;
-			history.replaceState(null, '', '#' + stop);
+			history.replaceState(null, '', '#' + pageAt(progress()));
 			resumeLink.focus({ preventScroll: true });
 		}
 		kick();
@@ -525,19 +690,29 @@
 		ev.preventDefault();
 		setResume(!resumeOpen, true);
 	});
-	q('.resume-close').addEventListener('click', function() { setResume(false, true); });
+	document.querySelectorAll('.resume-close').forEach(function(b) {
+		b.addEventListener('click', function() { setResume(false, true); });
+	});
 
 	window.addEventListener('scroll', function() {
+		lastScroll = performance.now();
+		clearTimeout(stillTimer);
+		stillTimer = setTimeout(settle, 200);
 		// Some phone browsers can still nudge a locked page: put it straight back.
 		var g = openGroup();
-		if (g && Math.abs(window.scrollY - STOPS[g.band.el.id] * H) > 2) goTo(g.band.el.id, false);
+		if (g && Math.abs(window.scrollY - stopY(g.band.el.id)) > 2) goTo(g.band.el.id, false);
 		kick();
 	}, { passive: true });
 
 	window.addEventListener('resize', function() {
-		var p = window.scrollY / H;
+		// A phone's address bar sliding away changes the window but not the stage.
+		var box = q('.stage').getBoundingClientRect();
+		// Only the arrow moves, to stay at the bottom of what can be seen.
+		if (box.width === W && box.height === H) { placeFold(); return; }
+		// Keep the same place, including how far through the collage.
+		var p = progress(), through = reelH ? reelY() / reelH : 0;
 		layout();
-		window.scrollTo(0, p * H);
+		window.scrollTo(0, p * H + (p > STOPS.photography ? reelH : through * reelH));
 	});
 
 	if ('scrollRestoration' in history)
@@ -549,7 +724,7 @@
 		setResume(true);
 	else if (!goToSub(location.hash.slice(1), false))
 		goTo(location.hash.slice(1), false);
-	layers.forEach(function(l) { l.t = window.scrollY / H >= l.cfg.trigger ? 1 : 0; });
+	layers.forEach(function(l) { l.t = progress() >= l.cfg.trigger ? 1 : 0; });
 	draw();
 
 })();
