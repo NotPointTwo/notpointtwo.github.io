@@ -104,6 +104,7 @@
 	});
 
 	var hero = q('.hero .content');
+	var cue = q('.cue'); // the arrow at the bottom of the home page
 	var track = q('.track');
 	var reel = q('.reel');
 	var fold = q('.fold', reel);
@@ -253,6 +254,7 @@
 		// Name and description sit in the upper third, at the left beside the strips.
 		hero.style.top = Math.max(G.pad * 2 + 24, H * 0.14) + 'px';
 		hero.style.bottom = '';
+		cue.style.left = (layers[0].R + W) / 2 + 'px'; // centred in the space beside the strips
 
 		placeFold();
 		measureReel();
@@ -606,6 +608,7 @@
 		document.body.style.setProperty('--nav-fg', fg);
 
 		var page = pageAt(p);
+		cue.classList.toggle('away', resumeOpen || page !== 'hero');
 		navLinks.forEach(function(a) { a.classList.toggle('active', !resumeOpen && a.dataset.stop === page); });
 		resumeLink.classList.toggle('active', resumeOpen);
 		groups.forEach(function(g) {
@@ -620,6 +623,8 @@
 		if (!(stop in STOPS)) return;
 		window.scrollTo({ top: stopY(stop), behavior: smoothScroll ? 'smooth' : 'auto' });
 	}
+
+	cue.addEventListener('click', function() { goTo('projects', true); });
 
 	navLinks.forEach(function(a) {
 		a.addEventListener('click', function(ev) {

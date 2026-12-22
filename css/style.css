@@ -142,6 +142,50 @@ body.sub-open .shape .fill { pointer-events: none; }
 	color: var(--ink);
 }
 
+/* Small arrow at the bottom of the home page, bobbing to show which way to scroll. main.js centres
+   it in the space beside the strips. The stage reaches behind a phone's browser bar, so the
+   difference between the two heights keeps the arrow above it. */
+.cue {
+	position: absolute;
+	bottom: 1.5rem;
+	bottom: calc(100lvh - 100svh + 1.5rem);
+	width: 2.75rem;
+	height: 2.75rem;
+	margin-left: -1.375rem;
+	padding: 0.6rem;
+	color: var(--ink);
+	background: none;
+	pointer-events: auto;
+	border: 0;
+	cursor: pointer;
+	transition: opacity 0.3s ease, visibility 0s;
+}
+
+	.cue svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		animation: cue-bob 1.8s ease-in-out infinite;
+	}
+
+	/* Once another page is showing. */
+	.cue.away { opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+	.cue.away svg { animation: none; }
+
+@keyframes cue-bob {
+	0%, 100% { transform: translateY(-4px); }
+	50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cue svg { animation: none; }
+}
+
 /* ---------- Cards that open sub-pages ---------- */
 
 .cards {
