@@ -241,6 +241,12 @@
 	// Every page's heading starts at this height.
 	function headTop() { return Math.round(Math.min(G.pad * 2 + 24, Math.min(H, window.innerHeight) * 0.17)); }
 
+	// Space between the top of a heading's box and the top of its capitals (Lora's proportions).
+	function capTop(node) {
+		var s = getComputedStyle(node), size = parseFloat(s.fontSize);
+		return (parseFloat(s.lineHeight) - size * 1.278) / 2 + size * (1.006 - 0.7);
+	}
+
 	function place(node, left) {
 		var top = headTop();
 		node.style.left = left + 'px';
@@ -415,8 +421,9 @@
 
 		layers.forEach(function(l) { (l.content === reel ? placePanel : l.content === list ? placeList : place)(l.content, l.textLeft); });
 		place(hero, layers[0].R + G.pad * 1.5); // right of the rightmost strip
-		// Name and description sit in the upper third, at the left beside the strips.
-		hero.style.top = Math.max(G.pad * 2 + 24, H * 0.14) + 'px';
+		// The tops of the name's capitals sit level with those of the other pages' headings. The name is
+		// larger, so its box starts a little higher to make up for the extra space above its letters.
+		hero.style.top = headTop() - capTop(q('h1', hero)) + capTop(q('h2', head)) + 'px';
 		hero.style.bottom = '';
 		cue.style.left = (layers[0].R + W) / 2 + 'px'; // centred in the space beside the strips
 

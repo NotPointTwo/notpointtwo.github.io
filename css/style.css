@@ -135,6 +135,10 @@ body.sub-open .shape .fill { pointer-events: none; }
 	pointer-events: none;
 }
 
+/* The heading may run wider than the text under it, so it stays on one line on large screens. */
+#contact .content { max-width: none; }
+#contact .content > :not(h2) { max-width: 46rem; }
+
 .hero .content { overflow: visible; max-height: none !important; }
 
 .lede {
