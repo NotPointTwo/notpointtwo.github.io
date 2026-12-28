@@ -25,6 +25,7 @@
 	var SUB_DURATION = 650; // ms for a sub-page strip to swing
 	var DIRECT = 0.75;      // a sub-page opened from the nav swings in this fraction of SUB_DURATION
 	var RUSH = 1.6;         // how much faster page swings run after a jump from the nav menus
+	var RETURN = 3000;      // ms after a scroll that stops short of the next page before gliding back
 	var rushUntil = 0;
 
 	// Main strips. i is the position from the left (0 = leftmost, drawn on top).
@@ -253,6 +254,7 @@
 		var top = headTop();
 		node.style.padding = top + 'px ' + G.pad + 'px ' + G.pad + 'px ' + left + 'px';
 		node.style.setProperty('--fade', (G.pad + 24) + 'px');
+		node.style.setProperty('--pad', G.pad + 'px');
 	}
 
 	// The heading starts over the picture. The page's colour reaches across behind it, and on up
@@ -260,12 +262,29 @@
 	var bar = [0, 0]; // top and bottom of that band
 	function placeHead() {
 		var g = groups[0], screenH = Math.min(H, window.innerHeight);
-		head.style.left = g.start + Math.min(G.pad, W * 0.032) + 'px';
 		head.style.top = headTop() + 'px';
 		var top = headTop(), bottom = top + head.offsetHeight, room = clamp(screenH * 0.024, 8, 26);
 		var link = Array.prototype.filter.call(navLinks, function(a) { return a.offsetWidth; })[0];
 		var under = link && link.getBoundingClientRect().left < g.start + g.wide + 8;
 		bar = [under ? -1 : snap(top - room), snap(bottom + room)];
+	}
+
+	// The picture's right edge lines up with the start of a word in the heading: the m of "make",
+	// or an earlier word on phones, where reaching that far would leave no room for the list.
+	var pen = document.createElement('canvas').getContext('2d');
+	function pictureWidth(g) {
+		var room = Math.min(W * (H < 420 ? 0.34 : 0.5), W - g.start - g.gap - G.pad - Math.min(165, W * 0.5));
+		var h2 = q('h2', head), text = h2.firstChild, range = document.createRange(), best = 0;
+		var from = head.offsetLeft - head.getBoundingClientRect().left - g.start;
+		pen.font = getComputedStyle(h2).fontSize + ' Lora, Georgia, serif';
+		text.data.replace(/\S+/g, function(word, at) {
+			range.setStart(text, at);
+			range.setEnd(text, at + 1);
+			// A letter's ink starts slightly inside its box.
+			var x = range.getBoundingClientRect().left + from - pen.measureText(word[0]).actualBoundingBoxLeft;
+			if (x <= room) best = x;
+		});
+		return snap(Math.max(g.thin, W >= 600 || best > room * 0.75 ? best : room)); // no word falls near enough on the narrowest phones
 	}
 
 	// The list of projects sits right of the picture, below the heading, in whatever space is left.
@@ -369,12 +388,21 @@
 			g.start = g.band.R; // right against the page strips
 			g.thin = G.w;
 			g.gap = Math.max(12, G.pad * 0.63); // between the picture and the list
-			g.wide = snap(Math.max(g.thin, Math.min(W * (H < 420 ? 0.28 : 0.4), W - g.start - g.gap - G.pad - Math.min(165, W * 0.5))));
+			head.style.left = g.start + Math.min(G.pad, W * 0.032) + 'px';
+			g.wide = pictureWidth(g);
 			var R = g.start + g.wide;
 			g.subs.forEach(function(sub) {
 				setup(sub, R, R);
 				paint(sub.panel, sub);
 				placePanel(sub.panel, g.start + g.thin + G.pad);
+				// Its text stops level with the heading, or higher if it needs the room to show its last line.
+				sub.panel.querySelectorAll('.words').forEach(function(words) {
+					var room = Math.min(H, window.innerHeight) - G.pad - words.offsetHeight;
+					words.style.setProperty('--stick', f(Math.min(0, room - headTop())) + 'px'); // counted from the page's top padding
+					// The pictures beside it start level with the bottom of its headline.
+					var title = q('h2, h3', words);
+					words.parentNode.style.setProperty('--level', f(title.getBoundingClientRect().bottom - words.getBoundingClientRect().top) + 'px');
+				});
 			});
 			g.show.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
 			g.show.svg.setAttribute('preserveAspectRatio', 'none');
@@ -422,21 +450,23 @@
 	}
 
 	// The picture beside the list. The next project's photo sweeps across it behind a slanted edge, as pages do.
+	// As Projects opens, the picture slides out from beside the page strips, just behind the page's colour.
 	function drawShow(g, fold) {
-		var s = g.show, w = g.wide + (g.thin - g.wide) * fold, L = g.start, R = L + w;
+		var s = g.show, out = ease(clamp((g.band.t - 0.2) / 0.8, 0, 1));
+		var w = g.wide + (g.thin - g.wide) * fold, L = g.start, R = L + w * out, slid = w * (1 - out);
 		s.clip.setAttribute('d', sweepPath(L, R, 0));
 		s.photos.forEach(function(p, j) {
 			var seen = j === s.cur || j === s.next;
 			p.g.style.display = seen ? '' : 'none';
 			if (!seen) return;
 			var zoom = p.cfg.zoom || 1, iw = Math.max(H * p.ratio, g.wide) * zoom, ih = iw / p.ratio;
-			var x = clamp(L + w / 2 - iw * p.cfg.focus, R - iw, L);
-			[['x', x], ['y', (H - ih / zoom) / 2], ['width', iw], ['height', ih]].forEach(function(a) { p.img.setAttribute(a[0], f(a[1])); });
+			var x = clamp(L + w / 2 - iw * p.cfg.focus, L + w - iw, L);
+			[['x', x - slid], ['y', (H - ih / zoom) / 2], ['width', iw], ['height', ih]].forEach(function(a) { p.img.setAttribute(a[0], f(a[1])); });
 			var S = H * Math.tan(SLANT_DEG * Math.PI / 180), e = j === s.next ? ease(s.t) : 1;
 			var top = L + (w + S + 2) * e, foot = top - S * Math.sin(Math.PI * e);
 			p.clip.setAttribute('d', j === s.next ? 'M' + f(L - S) + ' -1L' + f(top) + ' -1L' + f(foot) + ' ' + f(H + 1) + 'L' + f(L - S) + ' ' + f(H + 1) + 'Z' : 'M-1 -1H' + f(W + 1) + 'V' + f(H + 1) + 'H-1Z');
 		});
-		[['x', L], ['y', bar[0]], ['width', w + 2], ['height', bar[1] - bar[0]], ['opacity', g.shown]].forEach(function(a) { s.band.setAttribute(a[0], a[1]); });
+		[['x', L], ['y', bar[0]], ['width', R - L + 2], ['height', bar[1] - bar[0]], ['opacity', g.shown]].forEach(function(a) { s.band.setAttribute(a[0], a[1]); });
 		return R;
 	}
 
@@ -505,8 +535,6 @@
 			var seen = smooth(0.7, 1, g.band.t) * (1 - smooth(0, 0.25, fold));
 			head.style.opacity = g.shown = seen;
 			var edge = drawShow(g, fold);
-			var down = (1 - ease(g.band.t)) * -(H + 10);
-			g.show.svg.style.transform = down ? 'translateY(' + f(down) + 'px)' : '';
 			var span = 1 - STAGGER, gap = STAGGER / Math.max(1, n - 1);
 			g.subs.forEach(function(sub, j) {
 				sub.fill.setAttribute('d', sub.t ? sweepPath(edge, edge, ease(sub.t)) : '');
@@ -739,6 +767,20 @@
 		lastScroll = performance.now();
 		clearTimeout(stillTimer);
 		stillTimer = setTimeout(settle, 200);
+		clearTimeout(returnTimer);
+		returnTimer = setTimeout(glideBack, RETURN);
+	}
+
+	// A scroll that leaves the next strip leaning out but not opened was probably an accident: go back
+	// to where the page rests, which stands the strip up again. A page longer than the screen goes back
+	// to whichever end of it was scrolled past.
+	var returnTimer;
+	function glideBack() {
+		if (swiping || openGroup()) return;
+		var p = progress(), page = pageAt(p), past = p - STOPS[page];
+		if (Math.abs(past) * H < 2) return;
+		var length = page === 'projects' ? listH : page === 'photography' ? reelH : 0;
+		window.scrollTo({ top: stopY(page) + (past > 0 ? length : 0), behavior: calm.matches ? 'auto' : 'smooth' });
 	}
 	reel.addEventListener('scroll', function() { if (swiping) stirred(); }, { passive: true });
 
@@ -1010,9 +1052,9 @@
 		keepPlace(layout);
 	});
 
-	// The heading can wrap differently once its font arrives, which moves the collage's arrow and lengthens the project list.
+	// The heading can wrap differently once its font arrives, which moves the collage's arrow and the project picture's edge.
 	if (document.fonts) document.fonts.addEventListener('loadingdone', function() {
-		keepPlace(function() { placeHead(); placeList(list, layers[0].textLeft); placeFold(); measureReel(); });
+		keepPlace(layout);
 		kick();
 	});
 

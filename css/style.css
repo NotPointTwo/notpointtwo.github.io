@@ -117,7 +117,7 @@ a { color: inherit; }
 
 	.sub-panel:focus { outline: none; }
 	.sub-panel > * { max-width: 46rem; }
-	.sub-panel > .gallery { max-width: 66rem; }
+	.sub-panel > .split { max-width: none; }
 	.sub-panel > .back { display: block; margin: 2.4rem 0 0; }
 
 /* While a sub-page is open the site behind can't scroll and the standing strips can't be clicked,
@@ -195,7 +195,7 @@ body.sub-open .shape .fill { pointer-events: none; }
 /* Projects and Photography: a light headline with the page name close beneath it. */
 #projects h2,
 #photography h2 { margin-bottom: 0.5rem; font-weight: 400; letter-spacing: 0; }
-.subtitle { font-size: clamp(0.95rem, 1.65vw, 1.3rem); line-height: 1.2; }
+.subtitle { font-size: clamp(0.95rem, 1.65vw, max(1.3rem, 1.45vw)); line-height: 1.2; }
 
 /* The heading starts over the project picture, on a band of the page's colour (drawn by main.js). */
 .head {
@@ -210,7 +210,7 @@ body.sub-open .shape .fill { pointer-events: none; }
 
 /* The main pages' headings are all one size, as well as one height (headTop in main.js). */
 .head h2,
-.band .content > h2 { font-size: clamp(1.35rem, min(max(min(7.2vw, 2rem), 4.5vw), 11vh), 3.6rem); }
+.band .content > h2 { font-size: clamp(1.35rem, min(max(min(7.2vw, 2rem), 4.5vw), 11vh), max(3.6rem, 4vw)); }
 
 /* Stays above a project page sweeping out from behind it. */
 .show { z-index: 13; pointer-events: none; }
@@ -273,8 +273,15 @@ body.sub-open .hit { pointer-events: none; }
 /* Small arrow beside the label at the top of a sub-page. The padding makes it easier to hit
    without moving anything. */
 .back-arrow {
-	margin: -0.6rem 0 -0.6rem -0.6rem;
-	padding: 0.6rem;
+	/* Hangs in the margin (--pad wide, set by main.js), its centre two thirds of the way from the
+	   side pictures to the text. */
+	position: absolute;
+	left: calc(var(--pad, 3rem) / -3);
+	top: 50%;
+	width: 2.4rem;
+	margin: -1.2rem 0 0 -1.2rem;
+	padding: 0.6rem 0;
+	text-align: center;
 	font: inherit;
 	font-size: 1.15rem;
 	line-height: 1;
@@ -286,19 +293,23 @@ body.sub-open .hit { pointer-events: none; }
 	transition: transform 0.2s ease;
 }
 
+	/* Smaller where the margin is narrow. On phones it sits midway, or it would touch the label. */
+	@media (max-width: 1000px) { .back-arrow { font-size: 0.8rem; margin-top: -1rem; } }
+	@media (max-width: 600px) { .back-arrow { left: calc(var(--pad, 3rem) / -2); } }
+
 	.back-arrow:hover { transform: translateX(-3px); }
 
 /* Project gallery: rows of pictures sharing one height, each as wide as its shape needs (--r).
-   It runs wider than the text, which keeps its usual line length. */
+   It sits to the right of the text, or below it on phones. */
 
 /* The plain project name under its headline. */
-.sub-panel h2 { margin-bottom: 0.5rem; }
+.sub-panel h2 { margin-bottom: 0.5rem; font-size: clamp(1.8rem, 3.1vw, 3.6rem); text-wrap: balance; }
 .kind { margin-bottom: 1.4rem; font-size: clamp(0.95rem, 1.65vw, 1.3rem); line-height: 1.2; }
 .kind + p { margin-top: 0; }
 
 /* Titles for the separate pieces on a page that covers more than one. */
 .sub-panel h3 { margin: 0 0 0.6rem; font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
-.sub-panel .gallery + h3 { margin-top: 3rem; }
+.split + .split { margin-top: 3.5rem; }
 
 .gallery { margin-top: 2rem; }
 
@@ -313,8 +324,39 @@ body.sub-open .hit { pointer-events: none; }
 		border-radius: 4px;
 	}
 
-	/* A picture on its own keeps a sensible size rather than filling the page. */
-	.gallery :only-child { flex: 0 1 27rem; }
+/* Text on the left, pictures on the right. The text stays in view while the pictures scroll by;
+   main.js sets --stick, where it stops, so that even a text taller than the screen can be read to its end. */
+.words { max-width: 46rem; }
+.words .eyebrow { position: relative; }
+
+/* Justified, with long words hyphenated so narrow columns don't open up wide gaps. */
+.words p:not(.eyebrow, .kind) {
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+	hyphenate-limit-chars: 6 3 3;
+}
+
+@media (min-width: 700px) {
+	.split {
+		display: grid;
+		grid-template-columns: min(40%, 46rem) minmax(0, 1fr);
+		align-items: start;
+		gap: clamp(1.5rem, 3.5vw, 4.5rem);
+	}
+
+	.split .words { position: sticky; top: var(--stick, 0); }
+	.split .gallery { max-width: 72rem; margin-top: var(--level, 0); } /* level with the bottom of the headline, set by main.js */
+	.gallery-row:last-child { margin-bottom: 0; }
+	.gallery-row > :only-child { flex-grow: 1; }
+}
+
+/* Narrow windows and sideways phones: one picture per line beside the text. */
+@media (min-width: 700px) and (max-width: 1000px) {
+	.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.split .gallery-row { flex-direction: column; }
+	.split .gallery-row > * { flex: none; width: 100%; }
+}
 
 /* ---------- Photography ---------- */
 

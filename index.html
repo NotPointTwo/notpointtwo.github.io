@@ -8,7 +8,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/style.css?v=56">
+	<link rel="stylesheet" href="css/style.css?v=64">
 </head>
 <body>
 
@@ -241,10 +241,10 @@
 			<div class="content list">
 				<div class="rows">
 					<button class="card" type="button" aria-controls="proj-1"><span class="card-title">Greener Skylines, Grounded Gardeners</span><span class="card-info"><span class="card-kind">Vertical Green Wall System</span><span class="card-meta">2024 · Group</span></span></button>
-					<button class="card" type="button" aria-controls="proj-2"><span class="card-title">Glue Not Included</span><span class="card-info"><span class="card-kind">3D Printed Building Unit</span><span class="card-meta">2023 · Solo</span></span></button>
-					<button class="card" type="button" aria-controls="proj-3"><span class="card-title">Kept Classic, No Engines</span><span class="card-info"><span class="card-kind">Classic EV Conversion</span><span class="card-meta">Ongoing · Group</span></span></button>
+					<button class="card" type="button" aria-controls="proj-2"><span class="card-title">Adhesives Not Included</span><span class="card-info"><span class="card-kind">3D Printed Building Unit</span><span class="card-meta">2023 · Solo</span></span></button>
+					<button class="card" type="button" aria-controls="proj-3"><span class="card-title">Kept Classic, No Engine</span><span class="card-info"><span class="card-kind">Classic EV Conversion</span><span class="card-meta">Ongoing · Group</span></span></button>
 					<button class="card" type="button" aria-controls="proj-4"><span class="card-title">Louder Without Landfills</span><span class="card-info"><span class="card-kind">Passive Folding Speaker</span><span class="card-meta">2023 · Group</span></span></button>
-					<button class="card" type="button" aria-controls="proj-5"><span class="card-title">Built for Fridays</span><span class="card-info"><span class="card-kind">Trading Card Accessories</span><span class="card-meta">2025 · Solo</span></span></button>
+					<button class="card" type="button" aria-controls="proj-5"><span class="card-title">Built for Friday Night</span><span class="card-info"><span class="card-kind">Trading Card Accessories</span><span class="card-meta">2025 · Solo</span></span></button>
 					<button class="card" type="button" aria-controls="proj-6"><span class="card-title">Past, Present and Future Moments</span><span class="card-info"><span class="card-kind">Camera Accessories</span><span class="card-meta">2026 · Solo</span></span></button>
 				</div>
 			</div>
@@ -262,160 +262,207 @@
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
+			<!-- Each page (or each piece on it) is a .split: words on the left, pictures on the right. Pictures are
+			     loaded by main.js when the page is opened (data-src). --r is each picture's width / height. -->
 			<div class="content sub-panel" id="proj-1" role="region" tabindex="-1" aria-label="Greener Skylines, Grounded Gardeners: Vertical Green Wall System">
-				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2024 · Group</p>
-				<h2>Greener Skylines, Grounded Gardeners</h2>
-				<p class="kind">Vertical Green Wall System</p>
-				<p>Vertical greenery currently cannot provide the benefits it claims for cities. While capable of reducing extreme temperature fluctuations by 50%, improving local air quality and reducing cooling requirements by up to 70%, these installations lack the long-term viability in cities like Singapore.</p>
-				<p>This project, in collaboration with Chen Wa Landscape, reduces long-term installation maintenance costs. An undergraduate capstone project, this involved deep research into market landscapes, influencing factors and the user experience.</p>
-				<p>Identifying user safety, equipment constraints and excessive manpower, we developed a green wall system composed of modular units paired with a robot. The scale model was operated by a team of two, reduced maintenance time by 50% and eliminated the need for workers to operate at height.</p>
-				<p>As the hardware lead for the project, I developed a novel interlocking mechanism that isolated all electronics to the robot. This eliminated the need for electrical systems in the wall units, improving weather resistance and long-term durability.</p>
-				<div class="gallery">
-					<div class="gallery-row">
-						<img data-src="img/projects/green-wall/robot.jpg" alt="The full-height prototype robot, a tall aluminium gantry frame, in the workshop" width="900" height="1200" style="--r: 0.75">
-						<img data-src="img/projects/green-wall/overview.jpg" alt="Illustration of the system: a worker controls the robot beside a wall of modular plant units" width="900" height="1200" style="--r: 0.75">
-						<img data-src="img/projects/green-wall/lobby.jpg" alt="A green wall of modular units beside a glass-fronted building entrance" width="1400" height="743" style="--r: 1.884">
+				<div class="split">
+					<div class="words">
+						<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2024 · Group</p>
+						<h2>Greener Skylines, Grounded Gardeners</h2>
+						<p class="kind">Vertical Green Wall System</p>
+						<p>Vertical greenery currently cannot provide the benefits it claims for cities. While capable of reducing extreme temperature fluctuations by 50%, improving local air quality and reducing cooling requirements by up to 70%, these installations lack the long-term viability in cities like Singapore.</p>
+						<p>This project, in collaboration with Chen Wa Landscape, reduces long-term installation maintenance costs. An undergraduate capstone project, this involved deep research into market landscapes, influencing factors and the user experience.</p>
+						<p>Identifying user safety, equipment constraints and excessive manpower, we developed a green wall system composed of modular units paired with a robot. The scale model was operated by a team of two, reduced maintenance time by 50% and eliminated the need for workers to operate at height.</p>
+						<p>As the hardware lead for the project, I developed a novel interlocking mechanism that isolated all electronics to the robot. This eliminated the need for electrical systems in the wall units, improving weather resistance and long-term durability.</p>
 					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/green-wall/lock-cad.jpg" alt="CAD model of the servo-driven interlocking mechanism" width="483" height="427" style="--r: 1.131">
-						<video data-src="img/projects/green-wall/anim-mechanism.mp4" data-poster="img/projects/green-wall/anim-mechanism-poster.jpg" role="img" aria-label="Looping close-up of a servo-driven mechanism on the green wall prototype" width="540" height="720" style="--r: 0.75" muted loop playsinline preload="auto" disablepictureinpicture></video>
-						<img data-src="img/projects/green-wall/lift.jpg" alt="A worker on a scissor lift tending an existing tall green wall" width="900" height="1350" style="--r: 0.6667">
-					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/green-wall/ladder.jpg" alt="A worker in a safety harness on a ladder maintaining a green wall" width="900" height="1350" style="--r: 0.6667">
-						<img data-src="img/projects/green-wall/sketch.jpg" alt="Concept sketch of a robotic gantry, plant panels and mounting frame on a building facade" width="934" height="868" style="--r: 1.076">
-						<img data-src="img/projects/green-wall/model.jpg" alt="Green 3D printed model of the frame, planter unit and wall mount" width="1081" height="802" style="--r: 1.348">
-					</div>
-				</div>
-				<button class="back" type="button">&larr; Back to Projects</button>
-			</div>
-			<div class="content sub-panel" id="proj-2" role="region" tabindex="-1" aria-label="Glue Not Included: 3D Printed Building Unit">
-				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023 · Solo</p>
-				<h2>Glue Not Included</h2>
-				<p class="kind">3D Printed Building Unit</p>
-				<p>The way we construct our buildings is ripe for innovation. 3D printing can streamline building construction through on-site fabrication. This project, in collaboration with Dyson, explored what a 3D printed next-generation building unit might look like.</p>
-				<p>I designed my unit to reduce the slip planes between individual units and print layers. Each unit prints without supports and clicks into place without fasteners or adhesives. Numerous rounds of destructive testing and iterative design identified weaknesses for the reinforcement of stress points.</p>
-				<p>When assembled into a tripod-like structure, the assembly could handle the load of an adult human (70kg), placing it in the top 5 of the design competition.</p>
-				<div class="gallery">
-					<div class="gallery-row">
-						<img data-src="img/projects/building-block/block.jpg" alt="CAD render of a single interlocking building block" width="1137" height="1073" style="--r: 1.06">
-						<video data-src="img/projects/building-block/anim-load-test.mp4" data-poster="img/projects/building-block/anim-load-test-poster.jpg" role="img" aria-label="Load test: a person stands on a tripod-like structure assembled from the printed blocks" width="480" height="853" style="--r: 0.5627" muted loop playsinline preload="auto" disablepictureinpicture></video>
-					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/building-block/printed-blocks.jpg" alt="A pile of 3D printed blocks, with two orange ones among the dark green" width="1081" height="811" style="--r: 1.333">
-						<img data-src="img/projects/building-block/beam-studio.jpg" alt="Printed blocks clicked together into a long beam, held in one hand" width="1071" height="1431" style="--r: 0.7484">
+					<div class="gallery">
+						<div class="gallery-row">
+							<img data-src="img/projects/green-wall/robot.jpg" alt="The full-height prototype robot, a tall aluminium gantry frame, in the workshop" width="900" height="1200" style="--r: 0.75">
+							<img data-src="img/projects/green-wall/overview.jpg" alt="Illustration of the system: a worker controls the robot beside a wall of modular plant units" width="900" height="1200" style="--r: 0.75">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/green-wall/lobby.jpg" alt="A green wall of modular units beside a glass-fronted building entrance" width="1400" height="743" style="--r: 1.884">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/green-wall/lock-cad.jpg" alt="CAD model of the servo-driven interlocking mechanism" width="483" height="427" style="--r: 1.131">
+							<video data-src="img/projects/green-wall/anim-mechanism.mp4" data-poster="img/projects/green-wall/anim-mechanism-poster.jpg" role="img" aria-label="Looping close-up of a servo-driven mechanism on the green wall prototype" width="540" height="720" style="--r: 0.75" muted loop playsinline preload="auto" disablepictureinpicture></video>
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/green-wall/lift.jpg" alt="A worker on a scissor lift tending an existing tall green wall" width="900" height="1350" style="--r: 0.6667">
+							<img data-src="img/projects/green-wall/ladder.jpg" alt="A worker in a safety harness on a ladder maintaining a green wall" width="900" height="1350" style="--r: 0.6667">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/green-wall/sketch.jpg" alt="Concept sketch of a robotic gantry, plant panels and mounting frame on a building facade" width="934" height="868" style="--r: 1.076">
+							<img data-src="img/projects/green-wall/model.jpg" alt="Green 3D printed model of the frame, planter unit and wall mount" width="1081" height="802" style="--r: 1.348">
+						</div>
 					</div>
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-3" role="region" tabindex="-1" aria-label="Kept Classic, No Engines: Classic EV Conversion">
-				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · Ongoing · Group</p>
-				<h2>Kept Classic, No Engines</h2>
-				<p class="kind">Classic EV Conversion</p>
-				<p>Electric Vehicles (EVs) are well-suited for urban commutes. With embodied carbon being an increasing concern, this project by Classic Motorworks reduces the associated embodied carbon by converting classic vehicles into EVs.</p>
-				<p>Supporting the project, I designed the dashboard for the development kit. As a plug-and-play system, the dashboard prioritises ease of assembly, troubleshooting and installation. 3D printing was used to create the dashboards for these kits, with one delivered to the United States within 3 months of correspondence.</p>
-				<p>Development is ongoing, with other vehicles planned for conversion kits. Each kit can be installed in a day with tools available to most workshops.</p>
-				<div class="gallery">
-					<div class="gallery-row">
-						<img data-src="img/projects/ev-conversion/dashboard.jpg" alt="The 3D printed dashboard unit beside the original pair of analogue gauges" width="1200" height="900" style="--r: 1.333">
-						<img data-src="img/projects/ev-conversion/wood-finish.jpg" alt="A finished dashboard unit in glossy burr wood, in front of a matching gauge panel" width="1200" height="900" style="--r: 1.333">
+			<div class="content sub-panel" id="proj-2" role="region" tabindex="-1" aria-label="Adhesives Not Included: 3D Printed Building Unit">
+				<div class="split">
+					<div class="words">
+						<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023 · Solo</p>
+						<h2>Adhesives Not Included</h2>
+						<p class="kind">3D Printed Building Unit</p>
+						<p>The way we construct our buildings is ripe for innovation. 3D printing can streamline building construction through on-site fabrication. This project, in collaboration with Dyson, explored what a 3D printed next-generation building unit might look like.</p>
+						<p>I designed my unit to reduce the slip planes between individual units and print layers. Each unit prints without supports and clicks into place without fasteners or adhesives. Numerous rounds of destructive testing and iterative design identified weaknesses for the reinforcement of stress points.</p>
+						<p>When assembled into a tripod-like structure, the assembly could handle the load of an adult human (70kg), placing it in the top 5 of the design competition.</p>
 					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/ev-conversion/electronics.jpg" alt="The dashboard unit opened up, showing relays, circuit boards and wiring" width="1200" height="992" style="--r: 1.21">
-						<img data-src="img/projects/ev-conversion/demo.jpg" alt="People discussing the converted red classic car with its bonnet open" width="787" height="1352" style="--r: 0.5821">
-						<img data-src="img/projects/ev-conversion/workshop.jpg" alt="A drive unit being craned into the front of a red classic car in the workshop" width="900" height="1200" style="--r: 0.75">
+					<div class="gallery">
+						<div class="gallery-row">
+							<img data-src="img/projects/building-block/block.jpg" alt="CAD render of a single interlocking building block" width="1137" height="1073" style="--r: 1.06">
+							<video data-src="img/projects/building-block/anim-load-test.mp4" data-poster="img/projects/building-block/anim-load-test-poster.jpg" role="img" aria-label="Load test: a person stands on a tripod-like structure assembled from the printed blocks" width="480" height="853" style="--r: 0.5627" muted loop playsinline preload="auto" disablepictureinpicture></video>
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/building-block/printed-blocks.jpg" alt="A pile of 3D printed blocks, with two orange ones among the dark green" width="1081" height="811" style="--r: 1.333">
+							<img data-src="img/projects/building-block/beam-studio.jpg" alt="Printed blocks clicked together into a long beam, held in one hand" width="1071" height="1431" style="--r: 0.7484">
+						</div>
+					</div>
+				</div>
+				<button class="back" type="button">&larr; Back to Projects</button>
+			</div>
+			<div class="content sub-panel" id="proj-3" role="region" tabindex="-1" aria-label="Kept Classic, No Engine: Classic EV Conversion">
+				<div class="split">
+					<div class="words">
+						<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · Ongoing · Group</p>
+						<h2>Kept Classic, No Engine</h2>
+						<p class="kind">Classic EV Conversion</p>
+						<p>Electric Vehicles (EVs) are well-suited for urban commutes. With embodied carbon being an increasing concern, this project by Classic Motorworks reduces the associated embodied carbon by converting classic vehicles into EVs.</p>
+						<p>Supporting the project, I designed the dashboard for the development kit. As a plug-and-play system, the dashboard prioritises ease of assembly, troubleshooting and installation. 3D printing was used to create the dashboards for these kits, with one delivered to the United States within 3 months of correspondence.</p>
+						<p>Development is ongoing, with other vehicles planned for conversion kits. Each kit can be installed in a day with tools available to most workshops.</p>
+					</div>
+					<div class="gallery">
+						<div class="gallery-row">
+							<img data-src="img/projects/ev-conversion/dashboard.jpg" alt="The 3D printed dashboard unit beside the original pair of analogue gauges" width="1200" height="900" style="--r: 1.333">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/ev-conversion/wood-finish.jpg" alt="A finished dashboard unit in glossy burr wood, in front of a matching gauge panel" width="1200" height="900" style="--r: 1.333">
+							<img data-src="img/projects/ev-conversion/workshop.jpg" alt="A drive unit being craned into the front of a red classic car in the workshop" width="900" height="1200" style="--r: 0.75">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/ev-conversion/electronics.jpg" alt="The dashboard unit opened up, showing relays, circuit boards and wiring" width="1200" height="992" style="--r: 1.21">
+							<img data-src="img/projects/ev-conversion/demo.jpg" alt="People discussing the converted red classic car with its bonnet open" width="787" height="1352" style="--r: 0.5821">
+						</div>
 					</div>
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
 			<div class="content sub-panel" id="proj-4" role="region" tabindex="-1" aria-label="Louder Without Landfills: Passive Folding Speaker">
-				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023 · Group</p>
-				<h2>Louder Without Landfills</h2>
-				<p class="kind">Passive Folding Speaker</p>
-				<p>Cheap electronic waste is a significant challenge in recycling. Mixed use of plastics, metals and everything in-between requires using intense mechanical or chemical processes in direct contrast to the philosophy of recycling. Cheap electronics like some Bluetooth speakers are instead sent to the landfill, where pollutants leach into the earth.</p>
-				<p>This folding horn speaker is an alternative to low-cost electronic speakers, using a horn to amplify the speakers in our phones. Intended as a souvenir made from recycled materials, it’s designed to be injection moulded from 3D printed waste. Utilising DFMA principles, the part count is reduced to 3 with fastening methods built into the geometry of the part.</p>
-				<p>Roughly the dimensions of a smartphone when folded, it provides a new lease of life for the plastic waste generated by 3D printing. The final prototype was donated to the Singapore University of Technology and Design for course reference.</p>
-				<div class="gallery">
-					<div class="gallery-row">
-						<img data-src="img/projects/folding-speaker/in-use.jpg" alt="The folding horn speaker opened out, with a phone playing music standing in it" width="1200" height="1237" style="--r: 0.9701">
-						<img data-src="img/projects/folding-speaker/assembly.jpg" alt="Two hands fitting the blue folding side into the dark green panel" width="1300" height="975" style="--r: 1.333">
+				<div class="split">
+					<div class="words">
+						<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023 · Group</p>
+						<h2>Louder Without Landfills</h2>
+						<p class="kind">Passive Folding Speaker</p>
+						<p>Cheap electronic waste is a significant challenge in recycling. Mixed use of plastics, metals and everything in-between requires using intense mechanical or chemical processes in direct contrast to the philosophy of recycling. Cheap electronics like some Bluetooth speakers are instead sent to the landfill, where pollutants leach into the earth.</p>
+						<p>This folding horn speaker is an alternative to low-cost electronic speakers, using a horn to amplify the speakers in our phones. Intended as a souvenir made from recycled materials, it’s designed to be injection moulded from 3D printed waste. Utilising DFMA principles, the part count is reduced to 3 with fastening methods built into the geometry of the part.</p>
+						<p>Roughly the dimensions of a smartphone when folded, it provides a new lease of life for the plastic waste generated by 3D printing. The final prototype was donated to the Singapore University of Technology and Design for course reference.</p>
 					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/folding-speaker/pocket.jpg" alt="The folded speaker being slipped into a jeans pocket" width="900" height="1200" style="--r: 0.75">
-						<img data-src="img/projects/folding-speaker/folded.jpg" alt="The speaker folded flat, held in one hand to show how thin it is" width="1048" height="706" style="--r: 1.484">
+					<div class="gallery">
+						<div class="gallery-row">
+							<img data-src="img/projects/folding-speaker/in-use.jpg" alt="The folding horn speaker opened out, with a phone playing music standing in it" width="1200" height="1237" style="--r: 0.9701">
+							<img data-src="img/projects/folding-speaker/assembly.jpg" alt="Two hands fitting the blue folding side into the dark green panel" width="1300" height="975" style="--r: 1.333">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/folding-speaker/pocket.jpg" alt="The folded speaker being slipped into a jeans pocket" width="900" height="1200" style="--r: 0.75">
+							<img data-src="img/projects/folding-speaker/folded.jpg" alt="The speaker folded flat, held in one hand to show how thin it is" width="1048" height="706" style="--r: 1.484">
+						</div>
 					</div>
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-5" role="region" tabindex="-1" aria-label="Built for Fridays: Trading Card Accessories">
-				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2025 · Solo</p>
-				<h2>Built for Fridays</h2>
-				<p class="kind">Trading Card Accessories</p>
-				<h3>Magic The Gathering Tokens</h3>
-				<p>MTG is one of the oldest and deepest trading card games. With complex gameplay interactions, players often resort to dice and other household items to represent game objects. This quickly becomes overwhelming as coins, cups and peanuts become part of the board state.</p>
-				<p>These cards enhance gameplay for all players, allowing better representation of in-game interactions. Manufactured with a multi-material printer, the cards leverage the non-stick interaction between PETG and PLA to have legible hard-wearing symbols and the required part geometry.</p>
-				<p>The cards have seen extensive use in localised playgroups, and will see further revisions and explorations through incorporating other methods like laser engraving.</p>
-				<!-- Loaded by main.js when the page is opened (data-src). --r is each picture's width / height. -->
-				<div class="gallery">
-					<div class="gallery-row">
-						<video data-src="img/projects/mtg-tokens/anim-cad.mp4" data-poster="img/projects/mtg-tokens/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the token card being built up feature by feature" width="480" height="330" style="--r: 1.455" muted loop playsinline preload="auto" disablepictureinpicture></video>
-						<video data-src="img/projects/mtg-tokens/anim-front.mp4" data-poster="img/projects/mtg-tokens/anim-front-poster.jpg" role="img" aria-label="Turning the dials on the front of a token card to change its numbers" width="480" height="270" style="--r: 1.778" muted loop playsinline preload="auto" disablepictureinpicture></video>
-						<video data-src="img/projects/mtg-tokens/anim-back.mp4" data-poster="img/projects/mtg-tokens/anim-back-poster.jpg" role="img" aria-label="Fitting a paper name label into the back of a token card" width="480" height="270" style="--r: 1.778" muted loop playsinline preload="auto" disablepictureinpicture></video>
+			<div class="content sub-panel" id="proj-5" role="region" tabindex="-1" aria-label="Built for Friday Night: Trading Card Accessories">
+				<div class="split">
+					<div class="words">
+						<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2025 · Solo</p>
+						<h2>Built for Friday Night</h2>
+						<p class="kind">Trading Card Accessories</p>
+						<h3>Magic The Gathering Tokens</h3>
+						<p>MTG is one of the oldest and deepest trading card games. With complex gameplay interactions, players often resort to dice and other household items to represent game objects. This quickly becomes overwhelming as coins, cups and peanuts become part of the board state.</p>
+						<p>These cards enhance gameplay for all players, allowing better representation of in-game interactions. Manufactured with a multi-material printer, the cards leverage the non-stick interaction between PETG and PLA to have legible hard-wearing symbols and the required part geometry.</p>
+						<p>The cards have seen extensive use in localised playgroups, and will see further revisions and explorations through incorporating other methods like laser engraving.</p>
 					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/mtg-tokens/in-play.jpg" alt="A stack of token cards on the table during a game, beside dice and a life counter" width="900" height="1350" style="--r: 0.6667">
-						<img data-src="img/projects/mtg-tokens/deck-box.jpg" alt="A token card stored in a deck box behind a deck of cards" width="900" height="1350" style="--r: 0.6667">
-						<img data-src="img/projects/mtg-tokens/stack.jpg" alt="A fanned stack of token cards seen from above" width="900" height="900" style="--r: 1">
-					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/mtg-tokens/front.jpg" alt="The front of a token card, with its name label and three number dials" width="900" height="900" style="--r: 1">
-						<img data-src="img/projects/mtg-tokens/back.jpg" alt="The back of a token card, with the label clip removed" width="900" height="900" style="--r: 1">
+					<div class="gallery">
+						<div class="gallery-row">
+							<video data-src="img/projects/mtg-tokens/anim-cad.mp4" data-poster="img/projects/mtg-tokens/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the token card being built up feature by feature" width="480" height="330" style="--r: 1.455" muted loop playsinline preload="auto" disablepictureinpicture></video>
+							<img data-src="img/projects/mtg-tokens/stack.jpg" alt="A fanned stack of token cards seen from above" width="900" height="900" style="--r: 1">
+						</div>
+						<div class="gallery-row">
+							<video data-src="img/projects/mtg-tokens/anim-front.mp4" data-poster="img/projects/mtg-tokens/anim-front-poster.jpg" role="img" aria-label="Turning the dials on the front of a token card to change its numbers" width="480" height="270" style="--r: 1.778" muted loop playsinline preload="auto" disablepictureinpicture></video>
+							<video data-src="img/projects/mtg-tokens/anim-back.mp4" data-poster="img/projects/mtg-tokens/anim-back-poster.jpg" role="img" aria-label="Fitting a paper name label into the back of a token card" width="480" height="270" style="--r: 1.778" muted loop playsinline preload="auto" disablepictureinpicture></video>
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/mtg-tokens/in-play.jpg" alt="A stack of token cards on the table during a game, beside dice and a life counter" width="900" height="1350" style="--r: 0.6667">
+							<img data-src="img/projects/mtg-tokens/deck-box.jpg" alt="A token card stored in a deck box behind a deck of cards" width="900" height="1350" style="--r: 0.6667">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/mtg-tokens/front.jpg" alt="The front of a token card, with its name label and three number dials" width="900" height="900" style="--r: 1">
+							<img data-src="img/projects/mtg-tokens/back.jpg" alt="The back of a token card, with the label clip removed" width="900" height="900" style="--r: 1">
+						</div>
 					</div>
 				</div>
-				<h3>Cube Deck Box</h3>
-				<p>Many players double-sleeve their cards to protect them, but cases that easily handle double or triple sleeved cards are uncommon. For formats like commander, with a 100 card deck size, options are either too small or too large.</p>
-				<p>This locking case is designed to perfectly fit double-sleeved decks for the commander format, featuring a dial on the bottom that locks the top case during transport.</p>
-				<div class="gallery">
-					<div class="gallery-row">
-						<img data-src="img/projects/deck-box/closed.jpg?v=2" alt="The yellow cube deck box closed on a wooden desk, with a card showing through its window" width="900" height="1200" style="--r: 0.75">
-						<video data-src="img/projects/deck-box/anim-cad.mp4" data-poster="img/projects/deck-box/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the deck box" width="480" height="594" style="--r: 0.8081" muted loop playsinline preload="auto" disablepictureinpicture></video>
-						<video data-src="img/projects/deck-box/anim-open.mp4" data-poster="img/projects/deck-box/anim-open-poster.jpg" role="img" aria-label="Hands opening the deck box" width="480" height="486" style="--r: 0.9877" muted loop playsinline preload="auto" disablepictureinpicture></video>
+				<div class="split">
+					<div class="words">
+						<h3>Cube Deck Box</h3>
+						<p>Many players double-sleeve their cards to protect them, but cases that easily handle double or triple sleeved cards are uncommon. For formats like commander, with a 100 card deck size, options are either too small or too large.</p>
+						<p>This locking case is designed to perfectly fit double-sleeved decks for the commander format, featuring a dial on the bottom that locks the top case during transport.</p>
 					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/deck-box/open.jpg" alt="The deck box open in two halves, with a deck of cards inside" width="1200" height="900" style="--r: 1.333">
-						<img data-src="img/projects/deck-box/dial.jpg" alt="Fingers turning the dial in the base of the deck box" width="900" height="1200" style="--r: 0.75">
+					<div class="gallery">
+						<div class="gallery-row">
+							<img data-src="img/projects/deck-box/closed.jpg?v=2" alt="The yellow cube deck box closed on a wooden desk, with a card showing through its window" width="900" height="1200" style="--r: 0.75">
+							<video data-src="img/projects/deck-box/anim-cad.mp4" data-poster="img/projects/deck-box/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the deck box" width="480" height="594" style="--r: 0.8081" muted loop playsinline preload="auto" disablepictureinpicture></video>
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/deck-box/open.jpg" alt="The deck box open in two halves, with a deck of cards inside" width="1200" height="900" style="--r: 1.333">
+						</div>
+						<div class="gallery-row">
+							<video data-src="img/projects/deck-box/anim-open.mp4" data-poster="img/projects/deck-box/anim-open-poster.jpg" role="img" aria-label="Hands opening the deck box" width="480" height="486" style="--r: 0.9877" muted loop playsinline preload="auto" disablepictureinpicture></video>
+							<img data-src="img/projects/deck-box/dial.jpg" alt="Fingers turning the dial in the base of the deck box" width="900" height="1200" style="--r: 0.75">
+						</div>
 					</div>
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
 			<div class="content sub-panel" id="proj-6" role="region" tabindex="-1" aria-label="Past, Present and Future Moments: Camera Accessories">
-				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2026 · Solo</p>
-				<h2>Past, Present and Future Moments</h2>
-				<p class="kind">Camera Accessories</p>
-				<h3>Nikon F2 Meter Retrofit</h3>
-				<p>The experience a tool offers is paramount to what we create. Film photography has seen a resurgence recently, with companies like Pentax and Kodak offering products built on yesteryear’s technology. Old cameras like the Nikon F2, manufactured in the 1970s, still function, lacking only the niceties of their modern counterparts.</p>
-				<p>This project replaces the damaged meter of the Nikon F2 with a suitable shell and mount for a modern meter. The form of the shell uses the original plate and looks as close as possible to the original form of the camera.</p>
-				<p>The meter can be removed for battery replacement or a cleaner look, with all functions of the camera unaffected. Further work might include more deeply integrating the meter into the finder, coupling the meter’s dials with the camera.</p>
-				<div class="gallery">
-					<div class="gallery-row">
-						<img data-src="img/projects/nikon-f2/camera.jpg" alt="Black Nikon F2 film camera with the 3D printed shell and modern light meter fitted" width="767" height="797" style="--r: 0.9624">
-						<video data-src="img/projects/nikon-f2/anim-cad.mp4" data-poster="img/projects/nikon-f2/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the replacement meter shell and mount" width="480" height="503" style="--r: 0.9543" muted loop playsinline preload="auto" disablepictureinpicture></video>
-						<video data-src="img/projects/nikon-f2/anim-meter.mp4" data-poster="img/projects/nikon-f2/anim-meter-poster.jpg" role="img" aria-label="The light meter in use on the Nikon F2" width="480" height="480" style="--r: 1" muted loop playsinline preload="auto" disablepictureinpicture></video>
+				<div class="split">
+					<div class="words">
+						<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2026 · Solo</p>
+						<h2>Past, Present and Future Moments</h2>
+						<p class="kind">Camera Accessories</p>
+						<h3>Nikon F2 Meter Retrofit</h3>
+						<p>The experience a tool offers is paramount to what we create. Film photography has seen a resurgence recently, with companies like Pentax and Kodak offering products built on yesteryear’s technology. Old cameras like the Nikon F2, manufactured in the 1970s, still function, lacking only the niceties of their modern counterparts.</p>
+						<p>This project replaces the damaged meter of the Nikon F2 with a suitable shell and mount for a modern meter. The form of the shell uses the original plate and looks as close as possible to the original form of the camera.</p>
+						<p>The meter can be removed for battery replacement or a cleaner look, with all functions of the camera unaffected. Further work might include more deeply integrating the meter into the finder, coupling the meter’s dials with the camera.</p>
+					</div>
+					<div class="gallery">
+						<div class="gallery-row">
+							<img data-src="img/projects/nikon-f2/camera.jpg" alt="Black Nikon F2 film camera with the 3D printed shell and modern light meter fitted" width="767" height="797" style="--r: 0.9624">
+						</div>
+						<div class="gallery-row">
+							<video data-src="img/projects/nikon-f2/anim-cad.mp4" data-poster="img/projects/nikon-f2/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the replacement meter shell and mount" width="480" height="503" style="--r: 0.9543" muted loop playsinline preload="auto" disablepictureinpicture></video>
+							<video data-src="img/projects/nikon-f2/anim-meter.mp4" data-poster="img/projects/nikon-f2/anim-meter-poster.jpg" role="img" aria-label="The light meter in use on the Nikon F2" width="480" height="480" style="--r: 1" muted loop playsinline preload="auto" disablepictureinpicture></video>
+						</div>
 					</div>
 				</div>
-				<h3>Sigma FP Viewfinder</h3>
-				<p>The Sigma FP was envisioned as a modular camera, having accessories allowing users to build a camera suited to their needs. Out of the box, the camera lacks a viewfinder, relying on its rear screen for use.</p>
-				<p>This project adds a magnified and shaded eyepiece to the camera, allowing for use in all conditions. Its design allows printing without supports while retaining part strength. It features a tool-free detachable design, with a built-in eye-cap that swings out of the way when in use.</p>
-				<div class="gallery">
-					<div class="gallery-row">
-						<img data-src="img/projects/sigma-fp/mounted.jpg" alt="The green 3D printed viewfinder fitted to the back of a Sigma FP" width="1100" height="825" style="--r: 1.333">
-						<video data-src="img/projects/sigma-fp/anim-cad.mp4" data-poster="img/projects/sigma-fp/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the Sigma FP viewfinder" width="480" height="499" style="--r: 0.9619" muted loop playsinline preload="auto" disablepictureinpicture></video>
-						<img data-src="img/projects/sigma-fp/detached.jpg" alt="The viewfinder removed, standing beside the camera with its screen on" width="800" height="1067" style="--r: 0.7498">
+				<div class="split">
+					<div class="words">
+						<h3>Sigma FP Viewfinder</h3>
+						<p>The Sigma FP was envisioned as a modular camera, having accessories allowing users to build a camera suited to their needs. Out of the box, the camera lacks a viewfinder, relying on its rear screen for use.</p>
+						<p>This project adds a magnified and shaded eyepiece to the camera, allowing for use in all conditions. Its design allows printing without supports while retaining part strength. It features a tool-free detachable design, with a built-in eye-cap that swings out of the way when in use.</p>
 					</div>
-					<div class="gallery-row">
-						<img data-src="img/projects/sigma-fp/screen.jpg" alt="The viewfinder sitting to one side, leaving part of the camera screen in view" width="1100" height="825" style="--r: 1.333">
-						<img data-src="img/projects/sigma-fp/hood.jpg" alt="The viewfinder seen from the side that faces the camera screen" width="800" height="1067" style="--r: 0.7498">
-						<img data-src="img/projects/sigma-fp/prototypes.jpg" alt="Earlier prototype parts in white and grey" width="1100" height="825" style="--r: 1.333">
+					<div class="gallery">
+						<div class="gallery-row">
+							<img data-src="img/projects/sigma-fp/mounted.jpg" alt="The green 3D printed viewfinder fitted to the back of a Sigma FP" width="1100" height="825" style="--r: 1.333">
+							<video data-src="img/projects/sigma-fp/anim-cad.mp4" data-poster="img/projects/sigma-fp/anim-cad-poster.jpg" role="img" aria-label="CAD animation of the Sigma FP viewfinder" width="480" height="499" style="--r: 0.9619" muted loop playsinline preload="auto" disablepictureinpicture></video>
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/sigma-fp/screen.jpg" alt="The viewfinder sitting to one side, leaving part of the camera screen in view" width="1100" height="825" style="--r: 1.333">
+							<img data-src="img/projects/sigma-fp/detached.jpg" alt="The viewfinder removed, standing beside the camera with its screen on" width="800" height="1067" style="--r: 0.7498">
+						</div>
+						<div class="gallery-row">
+							<img data-src="img/projects/sigma-fp/prototypes.jpg" alt="Earlier prototype parts in white and grey" width="1100" height="825" style="--r: 1.333">
+							<img data-src="img/projects/sigma-fp/hood.jpg" alt="The viewfinder seen from the side that faces the camera screen" width="800" height="1067" style="--r: 0.7498">
+						</div>
 					</div>
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
@@ -511,6 +558,6 @@
 	<div class="track" aria-hidden="true"></div>
 
 	<script src="js/collage.js?v=3"></script>
-	<script src="js/main.js?v=53"></script>
+	<script src="js/main.js?v=60"></script>
 </body>
 </html>
