@@ -6,18 +6,22 @@
 	The rightmost strip (Projects) goes first, then Photography, then Contact; the
 	photos stay standing beside each page.
 
-	Projects has six thinner strips beside its page, which sweep open the same way
-	into sub-pages. Photography shows the top of a long collage; its arrow opens the rest, and scrolling then moves through the photos before carrying on to Contact.
+	Projects lists its six projects beside one large picture, which cycles through a photo of each
+	(makeShow, drawShow, stepShow). Opening a project sweeps its page out from behind the picture,
+	which folds down to one more strip. Photography shows the top of a long collage; its arrow opens the
+	rest, which scrolls through in the same way before carrying on to Contact.
 
 	Each sweep is a timed animation: crossing a page's trigger point plays it
 	through to the end (scrolling back plays it in reverse).
+
+	On touch screens nothing scrolls between pages: a sideways swipe moves one page
+	(left for the next, right for the previous). See "Swiping" below.
 */
 
 (function() {
 
 	var DURATION = 490;     // ms for a page strip to swing (30% quicker than the original 700)
 	var STAGGER = 0.3;      // the last sub-page strip starts dropping this much of the swing after the first; the rest are spaced evenly between
-	var PEEK_DEG = 2;       // hover lean of a sub-page strip, in degrees (was about 4); capped to clear the text
 	var SUB_DURATION = 650; // ms for a sub-page strip to swing
 	var DIRECT = 0.75;      // a sub-page opened from the nav swings in this fraction of SUB_DURATION
 	var RUSH = 1.6;         // how much faster page swings run after a jump from the nav menus
@@ -49,19 +53,38 @@
 		]
 	};
 
-	// Where each nav link scrolls to (in viewport heights, not counting the photo collage).
+	// Where each nav link scrolls to (in viewport heights, not counting the project list or photo collage).
 	// Every page has the same room to spare, so a stray scroll doesn't leave it: the next page opens
 	// 0.42 of a screen further on (its trigger, above), and this one closes 0.3 back. Over that 0.42
 	// the next page's strip leans out as a warning.
+	// The picture beside the project list shows one project at a time. focus is the point (0 to 1
+	// across the photo) kept in the middle of the picture. zoom enlarges a photo from its top edge, which
+	// moves its subject down, clear of the heading.
+	var PHOTOS = [{ src: 'img/projects/list/green-wall.jpg?v=1', focus: 0.52 }, { src: 'img/projects/list/building-block.jpg?v=1', focus: 0.47 }, { src: 'img/projects/list/ev-dashboard.jpg?v=1', focus: 0.45, zoom: 1.1 }, { src: 'img/projects/list/folding-speaker.jpg?v=1', focus: 0.51 }, { src: 'img/projects/list/mtg-tokens.jpg?v=1', focus: 0.48, zoom: 1.16 }, { src: 'img/projects/list/nikon-f2.jpg?v=1', focus: 0.48 }];
+	var HOLD = 5000;  // ms each project stays before the next sweeps in
+	var CYCLE = 1500; // ms for that sweep
+	var PICK = 550;   // ms for the sweep when a project is pointed at
+
 	var STOPS = { hero: 0, projects: 0.72, photography: 1.44, contact: 2.16 };
 	var END = 2.16;
 	var reelH = 0; // extra scroll (px) spent moving through the collage, from the Photography stop
 
-	function stopY(stop) { return STOPS[stop] * H + (STOPS[stop] > STOPS.photography ? reelH : 0); }
+	// Touch screens: the page is remembered here instead of coming from the scroll position.
+	var touch = window.matchMedia('(pointer: coarse)');
+	var swiping = touch.matches;
+	var at = 'hero';
+	var pull = 0; // how far a swipe in progress leans the next strip out, in the same units as STOPS
+
+	var listH = 0; // the same for the project list, from the Projects stop
+	function stopY(stop) {
+		return STOPS[stop] * H + (STOPS[stop] > STOPS.projects ? listH : 0) + (STOPS[stop] > STOPS.photography ? reelH : 0);
+	}
+	// How far through the project list the page is scrolled, in px.
+	function listY() { return clamp(window.scrollY - stopY('projects'), 0, listH); }
 	// How far through the collage the page is scrolled, in px.
 	function reelY() { return clamp(window.scrollY - stopY('photography'), 0, reelH); }
-	// Scroll position in viewport heights; it holds still while the collage goes by.
-	function progress() { return (window.scrollY - reelY()) / H; }
+	// Scroll position in viewport heights; it holds still while the list and collage go by.
+	function progress() { return swiping ? STOPS[at] + pull : (window.scrollY - listY() - reelY()) / H; }
 
 	function q(sel, root) { return (root || document).querySelector(sel); }
 
@@ -75,6 +98,62 @@
 			t: 0,   // swing progress, 0 = standing, 1 = open
 			hint: 0 // how far it leans out ahead of opening, 0 to 1
 		};
+	}
+
+	var NS = 'http://www.w3.org/2000/svg';
+	function node(name, attrs, parent) {
+		var n = document.createElementNS(NS, name);
+		Object.keys(attrs).forEach(function(k) { n.setAttribute(k, attrs[k]); });
+		parent.appendChild(n);
+		return n;
+	}
+
+	// The picture beside the list: every project's photo stacked in one column, with a band of the
+	// page's colour across it behind the heading.
+	function makeShow(el) {
+		var svg = document.createElementNS(NS, 'svg');
+		svg.setAttribute('class', 'shape show');
+		svg.setAttribute('aria-hidden', 'true');
+		el.appendChild(svg);
+		var clip = node('path', {}, node('clipPath', { id: 'show' }, svg));
+		var column = node('g', { 'clip-path': 'url(#show)' }, svg);
+		var stack = node('g', {}, column);
+		var photos = PHOTOS.map(function(cfg, j) {
+			var cut = node('path', {}, node('clipPath', { id: 'show-' + j }, svg));
+			var g = node('g', { 'clip-path': 'url(#show-' + j + ')' }, stack);
+			return { cfg: cfg, clip: cut, g: g, img: node('image', { preserveAspectRatio: 'none' }, g), ratio: 1, ready: false };
+		});
+		var hit = document.createElement('div'); // notices the mouse over the picture
+		hit.className = 'hit';
+		el.appendChild(hit);
+		return {
+			svg: svg, clip: clip, stack: stack, photos: photos, hit: hit,
+			band: node('rect', { fill: MAIN.projects.colour }, svg),
+			cur: 0,     // the project showing
+			want: 0,    // the one it should show
+			next: -1,   // the one sweeping in, if any
+			t: 0,       // how far that sweep has got
+			slow: false,// sweeping at the cycling pace
+			idle: 0     // ms since anything last changed
+		};
+	}
+
+	// Photos download when Projects first opens, the one showing first.
+	function loadShow(show) {
+		if (show.loading) return;
+		show.loading = true;
+		function get(j) {
+			var p = show.photos[j], probe = new Image();
+			probe.onload = function() {
+				p.ratio = probe.naturalWidth / probe.naturalHeight;
+				p.img.setAttribute('href', p.cfg.src);
+				p.ready = true;
+				kick();
+			};
+			probe.src = p.cfg.src;
+		}
+		get(show.want);
+		show.photos.forEach(function(p, j) { if (j !== show.want) get(j); });
 	}
 
 	var layers = Array.prototype.map.call(document.querySelectorAll('.band'), function(el) {
@@ -94,11 +173,9 @@
 			var s = strip(svg, SUBS[el.dataset.for][j]);
 			s.panel = panels[j];
 			s.card = cards[j];
-			s.peek = 0;   // a small swing while its card is hovered
-			s.hov = false;
 			return s;
 		});
-		var g = { el: el, band: band, subs: subs, open: -1, direct: false, pending: null };
+		var g = { el: el, band: band, subs: subs, open: -1, direct: false, pending: null, show: makeShow(el) };
 		band.group = g;
 		return g;
 	});
@@ -106,6 +183,9 @@
 	var hero = q('.hero .content');
 	var cue = q('.cue'); // the arrow at the bottom of the home page
 	var track = q('.track');
+	var list = q('.list');
+	var rows = q('.rows');
+	var head = q('.head');
 	var reel = q('.reel');
 	var fold = q('.fold', reel);
 	var navLinks = document.querySelectorAll('.nav a[data-stop]');
@@ -127,6 +207,8 @@
 		node.style.setProperty('--bg', s.cfg.colour);
 		node.style.setProperty('--accent', s.fg);
 	}
+	// To the nearest whole screen pixel, so edges that touch leave no faint line between them.
+	function snap(n) { var d = window.devicePixelRatio || 1; return Math.round(n * d) / d; }
 	function f(n) { return Math.round(n * 10) / 10; }
 
 	function setup(s, L, R) {
@@ -155,8 +237,11 @@
 		}
 	}
 
+	// Every page's heading starts at this height.
+	function headTop() { return Math.round(Math.min(G.pad * 2 + 24, Math.min(H, window.innerHeight) * 0.17)); }
+
 	function place(node, left) {
-		var top = G.pad * 2 + 24;
+		var top = headTop();
 		node.style.left = left + 'px';
 		node.style.top = top + 'px';
 		node.style.width = Math.max(200, W - left - G.pad) + 'px';
@@ -165,15 +250,64 @@
 
 	// A sub-page fills the whole screen, padded so its text sits beside the strips.
 	function placePanel(node, left) {
-		var top = G.pad * 2 + 24;
+		var top = headTop();
 		node.style.padding = top + 'px ' + G.pad + 'px ' + G.pad + 'px ' + left + 'px';
 		node.style.setProperty('--fade', (G.pad + 24) + 'px');
 	}
 
-	// The page's scroll length: a screen per page, plus whatever of the collage doesn't fit on screen.
+	// The heading starts over the picture. The page's colour reaches across behind it, and on up
+	// behind the menu where that reaches the picture too (phones).
+	var bar = [0, 0]; // top and bottom of that band
+	function placeHead() {
+		var g = groups[0], screenH = Math.min(H, window.innerHeight);
+		head.style.left = g.start + Math.min(G.pad, W * 0.032) + 'px';
+		head.style.top = headTop() + 'px';
+		var top = headTop(), bottom = top + head.offsetHeight, room = clamp(screenH * 0.024, 8, 26);
+		var link = Array.prototype.filter.call(navLinks, function(a) { return a.offsetWidth; })[0];
+		var under = link && link.getBoundingClientRect().left < g.start + g.wide + 8;
+		bar = [under ? -1 : snap(top - room), snap(bottom + room)];
+	}
+
+	// The list of projects sits right of the picture, below the heading, in whatever space is left.
+	function placeList(node, left) {
+		var screenH = Math.min(H, window.innerHeight);
+		var top = bar[1] + clamp(G.pad * 0.3, 6, 16), foot = Math.min(G.pad * 0.63, screenH * 0.05);
+		node.style.padding = top + 'px ' + G.pad + 'px 0 ' + left + 'px';
+		rows.style.setProperty('--room', Math.max(120, screenH - top - foot) + 'px');
+	}
+
+	// The page's scroll length: a screen per page, plus whatever of the list and collage doesn't fit on screen.
 	function measureReel() {
+		if (swiping) { listH = reelH = 0; track.style.height = '0px'; return; }
+		listH = Math.max(0, list.scrollHeight - list.clientHeight);
 		reelH = Math.max(0, reel.scrollHeight - reel.clientHeight);
-		track.style.height = (H * (END + 1) + reelH) + 'px';
+		track.style.height = (H * (END + 1) + listH + reelH) + 'px';
+	}
+
+	// Run something that changes sizes without moving the visitor from their place, including how
+	// far they are through the project list and the collage.
+	function keepPlace(resize) {
+		if (swiping) { resize(); return; }
+		var p = progress();
+		var inList = listH ? listY() / listH : +(p > STOPS.projects);
+		var inReel = reelH ? reelY() / reelH : +(p > STOPS.photography);
+		resize();
+		var y = p * H + inList * listH + inReel * reelH;
+		if (openGroup()) heldY = y;
+		if (Math.abs(y - window.scrollY) > 1) window.scrollTo(0, y);
+	}
+
+	// Scroll the project list just far enough to show the whole of a card.
+	function reveal(card) {
+		if (!list.contains(card)) return;
+		var top = card.offsetTop - G.pad * 2 - 24, bottom = card.offsetTop + card.offsetHeight + G.pad - list.clientHeight;
+		var now = swiping ? list.scrollTop : listY();
+		var y = Math.min(top, Math.max(bottom, now));
+		if (swiping) list.scrollTop = y;
+		else {
+			window.scrollTo(0, stopY('projects') + clamp(y, 0, listH));
+			kick();
+		}
 	}
 
 	// The folded collage fills the window down to the arrow, which sits at the bottom of the screen
@@ -217,7 +351,7 @@
 		W = box.width;
 		H = box.height;
 		G = {
-			w: clamp(W * 0.047, 19, 71),     // strip width (15% narrower than the original 0.055, 22-84); the strips touch, from the screen's left edge
+			w: snap(clamp(W * 0.047, 19, 71)),     // strip width (15% narrower than the original 0.055, 22-84); the strips touch, from the screen's left edge
 			pad: clamp(W * 0.04, 20, 56)
 		};
 		function col(i) { var L = i * G.w; return [L, L + G.w]; }
@@ -231,31 +365,34 @@
 
 		// Sub-page strips: narrower, starting just right of their page's own strip.
 		groups.forEach(function(g) {
-			// Thinner than the page strips, and thinner again when there are many of them.
-			var w = G.w * (g.subs.length > 3 ? 0.2 : 0.3);
-			var start = g.band.R;
-			g.subs.forEach(function(sub, j) {
-				var L = start + j * w;
-				setup(sub, L, L + w);
+			// A wide picture beside the list; beside an open project it folds down to one more strip.
+			g.start = g.band.R; // right against the page strips
+			g.thin = G.w;
+			g.gap = Math.max(12, G.pad * 0.63); // between the picture and the list
+			g.wide = snap(Math.max(g.thin, Math.min(W * (H < 420 ? 0.28 : 0.4), W - g.start - g.gap - G.pad - Math.min(165, W * 0.5))));
+			var R = g.start + g.wide;
+			g.subs.forEach(function(sub) {
+				setup(sub, R, R);
 				paint(sub.panel, sub);
+				placePanel(sub.panel, g.start + g.thin + G.pad);
 			});
-			var lastR = g.subs[g.subs.length - 1].R;
-			g.band.textLeft = lastR + G.pad;
-			g.subs.forEach(function(sub) { placePanel(sub.panel, lastR + G.pad); });
-			// How far a sub-page strip leans out while its card is hovered: a small, fixed
-			// angle, capped so the leaning top edge (which reaches furthest right) stays
-			// clear of the page text, whatever the screen size.
-			var room = Math.max(0, g.band.textLeft - lastR - G.pad * 0.35);
-			g.lean = Math.min(PEEK_DEG * Math.PI / 180, Math.atan(room / H)) / (Math.PI / 2);
+			g.show.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+			g.show.svg.setAttribute('preserveAspectRatio', 'none');
+			g.show.hit.style.left = g.start + 'px';
+			g.show.hit.style.width = g.wide + 'px';
+			g.band.textLeft = R + g.gap;
+			paint(head, g.band);
+			placeHead();
 		});
 
-		layers.forEach(function(l) { (l.content === reel ? placePanel : place)(l.content, l.textLeft); });
+		layers.forEach(function(l) { (l.content === reel ? placePanel : l.content === list ? placeList : place)(l.content, l.textLeft); });
 		place(hero, layers[0].R + G.pad * 1.5); // right of the rightmost strip
 		// Name and description sit in the upper third, at the left beside the strips.
 		hero.style.top = Math.max(G.pad * 2 + 24, H * 0.14) + 'px';
 		hero.style.bottom = '';
 		cue.style.left = (layers[0].R + W) / 2 + 'px'; // centred in the space beside the strips
 
+		window.Collage.arrange(q('.collage'));
 		placeFold();
 		measureReel();
 		pickBackdrop();
@@ -267,22 +404,76 @@
 	// Sweep: the strip's right edge travels to the right across the screen, tilted
 	// so its top runs ahead of its foot. The tilt grows as it sets off and
 	// straightens out as it leaves the right side, so the strip starts and the page
-	// ends with an upright edge. lean tips the top out a little (hover).
+	// ends with an upright edge.
 	var SLANT_DEG = 35; // tilt of the moving edge mid-sweep, from upright (was 24)
 	// hint (px) is how far the edge already leans out before setting off; the sweep absorbs it.
-	function sweepPath(L, R, e, lean, hint) {
+	function sweepPath(L, R, e, hint) {
 		var S = H * Math.tan(SLANT_DEG * Math.PI / 180);
 		var top = R + (W + S + 2 - R) * e;
 		var foot = top - S * Math.sin(Math.PI * e);
-		top += H * Math.tan((lean || 0) * Math.PI / 2) + (hint || 0) * (1 - e);
+		top += (hint || 0) * (1 - e);
 		foot += (hint || 0) * 0.3 * (1 - e);
 		return 'M' + f(L) + ' -1L' + f(top) + ' -1L' + f(foot) + ' ' + f(H + 1) + 'L' + f(L) + ' ' + f(H + 1) + 'Z';
 	}
 
-	function drawStrip(s, t, lean, hint) {
-		s.fill.setAttribute('d', sweepPath(s.L, s.R, ease(t), lean, hint));
+	function drawStrip(s, t, hint) {
+		s.fill.setAttribute('d', sweepPath(s.L, s.R, ease(t), hint));
 		s.svg.classList.toggle('strip-rest', t === 0);
 	}
+
+	// The picture beside the list. The next project's photo sweeps across it behind a slanted edge, as pages do.
+	function drawShow(g, fold) {
+		var s = g.show, w = g.wide + (g.thin - g.wide) * fold, L = g.start, R = L + w;
+		s.clip.setAttribute('d', sweepPath(L, R, 0));
+		s.photos.forEach(function(p, j) {
+			var seen = j === s.cur || j === s.next;
+			p.g.style.display = seen ? '' : 'none';
+			if (!seen) return;
+			var zoom = p.cfg.zoom || 1, iw = Math.max(H * p.ratio, g.wide) * zoom, ih = iw / p.ratio;
+			var x = clamp(L + w / 2 - iw * p.cfg.focus, R - iw, L);
+			[['x', x], ['y', (H - ih / zoom) / 2], ['width', iw], ['height', ih]].forEach(function(a) { p.img.setAttribute(a[0], f(a[1])); });
+			var S = H * Math.tan(SLANT_DEG * Math.PI / 180), e = j === s.next ? ease(s.t) : 1;
+			var top = L + (w + S + 2) * e, foot = top - S * Math.sin(Math.PI * e);
+			p.clip.setAttribute('d', j === s.next ? 'M' + f(L - S) + ' -1L' + f(top) + ' -1L' + f(foot) + ' ' + f(H + 1) + 'L' + f(L - S) + ' ' + f(H + 1) + 'Z' : 'M-1 -1H' + f(W + 1) + 'V' + f(H + 1) + 'H-1Z');
+		});
+		[['x', L], ['y', bar[0]], ['width', w + 2], ['height', bar[1] - bar[0]], ['opacity', g.shown]].forEach(function(a) { s.band.setAttribute(a[0], a[1]); });
+		return R;
+	}
+
+	// Move the picture on: the sweep in progress, then whichever project is wanted next.
+	function stepShow(g, dt) {
+		var s = g.show, moving = false;
+		if (g.band.t > 0) loadShow(s);
+		if (g.open !== -1) s.want = g.open;
+		if (g.band.t === 0 && s.next === -1) s.cur = s.want;
+		if (s.next === -1 && s.want !== s.cur && s.photos[s.want].ready) {
+			s.next = s.want;
+			s.t = 0;
+			s.stack.appendChild(s.photos[s.next].g); // on top of the one showing
+		}
+		if (s.next !== -1) {
+			// Hurry if something else has been picked meanwhile.
+			var ms = calm.matches ? 1 : s.next !== s.want ? PICK * 0.6 : s.slow ? CYCLE : PICK;
+			s.t = Math.min(1, s.t + dt / ms);
+			if (s.t === 1) { s.cur = s.next; s.next = -1; s.idle = 0; }
+			moving = true;
+		}
+		g.subs.forEach(function(sub, j) { sub.card.classList.toggle('on', j === s.want); });
+		return moving;
+	}
+
+	// Left alone, the picture moves on to the next project every few seconds. It waits while a project
+	// is pointed at, while anything covers the page, and for anyone who asks for less motion.
+	setInterval(function() {
+		var g = groups[0], s = g.show, n = (s.cur + 1) % s.photos.length;
+		var still = g.band.t === 1 && layers[1].t === 0 && !openGroup() && !resumeOpen && !document.hidden;
+		if (!still || s.held || s.next !== -1 || s.want !== s.cur || calm.matches) { s.idle = 0; return; }
+		s.idle += 200;
+		if (s.idle < HOLD || !s.photos[n].ready) return;
+		s.want = n;
+		s.slow = true;
+		kick();
+	}, 200);
 
 	function fadeIn(node, t) {
 		var o = smooth(0.7, 1, t);
@@ -294,11 +485,12 @@
 	function draw() {
 		layers.forEach(function(l) {
 			// At its furthest the hint stops well short of the page's content.
-			drawStrip(l, l.t, 0, l.hint * (G.w + G.pad * 0.7) * 0.6);
+			drawStrip(l, l.t, l.hint * (G.w + G.pad * 0.7) * 0.6);
 			fadeIn(l.content, l.t);
+			if (l.content === list && l.t > 0 && !swiping) list.scrollTop = listY();
 			if (l.content === reel && l.t > 0) {
 				loadCollage();
-				reel.scrollTop = reelY();
+				if (!swiping) reel.scrollTop = reelY();
 			}
 		});
 		groups.forEach(function(g) {
@@ -308,11 +500,18 @@
 			// The sub-page strips drop in from above the screen in step with their page
 			// swinging down, and rise back out as it swings closed.
 			// Staggered left to right, all landing by the time the swing ends.
+			// How far the picture has folded away beside an opening project.
+			var fold = ease(Math.max.apply(null, g.subs.map(function(s) { return s.t; })));
+			var seen = smooth(0.7, 1, g.band.t) * (1 - smooth(0, 0.25, fold));
+			head.style.opacity = g.shown = seen;
+			var edge = drawShow(g, fold);
+			var down = (1 - ease(g.band.t)) * -(H + 10);
+			g.show.svg.style.transform = down ? 'translateY(' + f(down) + 'px)' : '';
 			var span = 1 - STAGGER, gap = STAGGER / Math.max(1, n - 1);
 			g.subs.forEach(function(sub, j) {
-				drawStrip(sub, sub.t, sub.peek ? ease(sub.peek) * g.lean : 0);
+				sub.fill.setAttribute('d', sub.t ? sweepPath(edge, edge, ease(sub.t)) : '');
 				// Leftmost on top, like the page strips; the one opening goes to the very top.
-				sub.svg.style.zIndex = sub.t > 0 ? (j === g.open ? n + 2 : n + 1) : n - j;
+				sub.svg.style.zIndex = sub.t > 0 ? (j === g.open ? 12 : 11) : n - j;
 				var drop = (1 - ease(clamp((g.band.t - gap * j) / span, 0, 1))) * -(H + 10);
 				sub.svg.style.transform = drop ? 'translateY(' + f(drop) + 'px)' : '';
 				fadeIn(sub.panel, sub.t);
@@ -406,13 +605,8 @@
 				sub.t = target > sub.t ? Math.min(1, sub.t + d) : Math.max(0, sub.t - d);
 				moving = true;
 			}
-			var pk = sub.hov && g.open === -1 && g.band.t >= 1 ? 1 : 0;
-			if (sub.peek !== pk) {
-				var dp = dt / 180;
-				sub.peek = pk > sub.peek ? Math.min(1, sub.peek + dp) : Math.max(0, sub.peek - dp);
-				moving = true;
-			}
 		});
+		if (stepShow(g, dt)) moving = true;
 		return moving || !!g.pending;
 	}
 
@@ -429,6 +623,7 @@
 	}
 
 	// While a sub-page is open the site behind it can't be scrolled.
+	var heldY = 0; // where it is held
 	function lock() { document.body.classList.toggle('sub-open', !!openGroup()); }
 
 	function closeAll() {
@@ -506,11 +701,12 @@
 
 	// Fold back to the top of the collage without moving the visitor from the page they are on.
 	function closeFold(inView) {
-		var p = progress();
+		var p = progress(), before = listY();
 		foldWhenStill = false;
 		fold.classList.remove('open');
 		measureReel();
-		window.scrollTo(0, inView ? stopY('photography') : p * H + (p > STOPS.photography ? reelH : 0));
+		if (swiping) reel.scrollTop = 0;
+		else window.scrollTo(0, inView ? stopY('photography') : p * H + before + (p > STOPS.photography ? reelH : 0));
 		if (inView) {
 			// Let the photos fade before they are cut off.
 			fold.classList.add('tall');
@@ -532,8 +728,19 @@
 	q('.fold-open').addEventListener('click', openFold);
 	q('.fold-close').addEventListener('click', function() {
 		foldWhenStill = true;
-		goTo('photography', true);
+		if (swiping) {
+			reel.scrollTo({ top: 0, behavior: 'smooth' });
+			stirred();
+		} else goTo('photography', true);
 	});
+
+	// Something has just scrolled: look at folding the collage once it stops.
+	function stirred() {
+		lastScroll = performance.now();
+		clearTimeout(stillTimer);
+		stillTimer = setTimeout(settle, 200);
+	}
+	reel.addEventListener('scroll', function() { if (swiping) stirred(); }, { passive: true });
 
 	function openSub(g, j) {
 		if (g.band.t < 1 || g.open === j) return;
@@ -543,7 +750,11 @@
 		loadGallery(g.subs[j].panel);
 		history.replaceState(null, '', '#' + g.subs[j].panel.id);
 		lock();
-		goTo(g.band.el.id, false); // settle exactly on its page
+		// Settle exactly on its page, at the same place in the list.
+		if (!swiping) {
+			heldY = stopY(g.band.el.id) + (g.band.content === list ? listY() : 0);
+			window.scrollTo(0, heldY);
+		}
 		kick();
 		focusPanel(g, j);
 	}
@@ -555,17 +766,35 @@
 		lock();
 		history.replaceState(null, '', '#' + g.band.el.id);
 		kick();
+		reveal(g.subs[j].card); // still covered, so the list is already in place as it reappears
 		g.subs[j].card.focus({ preventScroll: true });
 	}
 
+	// Hold the picture on a project (or on whichever is showing) while it is pointed at.
+	function hold(g, on, j) {
+		var s = g.show;
+		s.held = on;
+		s.idle = 0;
+		if (on && j !== undefined) { s.want = j; s.slow = false; }
+		kick();
+	}
+
 	groups.forEach(function(g) {
+		// The picture itself opens the project it shows.
+		g.show.hit.addEventListener('click', function() { if (g.open === -1) openSub(g, g.show.want); });
+		g.show.hit.addEventListener('pointerenter', function(ev) { if (ev.pointerType !== 'touch') hold(g, true); });
+		g.show.hit.addEventListener('pointerleave', function() { hold(g, false); });
 		g.subs.forEach(function(sub, j) {
 			sub.card.addEventListener('click', function() { openSub(g, j); });
-			sub.fill.addEventListener('click', function() { if (g.open === -1) openSub(g, j); });
-			[sub.card, sub.fill].forEach(function(part) {
-				part.addEventListener('mouseenter', function() { sub.hov = true; kick(); });
-				part.addEventListener('mouseleave', function() { sub.hov = false; kick(); });
+			// Tabbing through the cards brings each into view.
+			sub.card.addEventListener('focus', function() {
+				if (g.open === -1 && sub.card.matches(':focus-visible')) reveal(sub.card);
 			});
+			// Pointing at a project's name, or tabbing to it, brings its photo in.
+			sub.card.addEventListener('pointerenter', function(ev) { if (ev.pointerType !== 'touch') hold(g, true, j); });
+			sub.card.addEventListener('pointerleave', function() { hold(g, false); });
+			sub.card.addEventListener('focus', function() { if (g.open === -1 && sub.card.matches(':focus-visible')) hold(g, true, j); });
+			sub.card.addEventListener('blur', function() { hold(g, false); });
 			sub.panel.querySelectorAll('.back, .back-arrow').forEach(function(b) {
 				b.addEventListener('click', function() { closeSub(g); });
 			});
@@ -621,6 +850,7 @@
 
 	function goTo(stop, smoothScroll) {
 		if (!(stop in STOPS)) return;
+		if (swiping) { at = stop; kick(); return; }
 		window.scrollTo({ top: stopY(stop), behavior: smoothScroll ? 'smooth' : 'auto' });
 	}
 
@@ -652,6 +882,7 @@
 		m.g.pending = { i: m.j, until: performance.now() + 4000 };
 		lock();
 		goTo(m.g.band.el.id, false);
+		heldY = stopY(m.g.band.el.id);
 		if (rush) rushUntil = performance.now() + 1500;
 		kick();
 		return true;
@@ -699,31 +930,97 @@
 		b.addEventListener('click', function() { setResume(false, true); });
 	});
 
-	window.addEventListener('scroll', function() {
-		lastScroll = performance.now();
-		clearTimeout(stillTimer);
-		stillTimer = setTimeout(settle, 200);
-		// Some phone browsers can still nudge a locked page: put it straight back.
-		var g = openGroup();
-		if (g && Math.abs(window.scrollY - stopY(g.band.el.id)) > 2) goTo(g.band.el.id, false);
+	// Swiping. One swipe moves one page, however long or fast it is. Project pages and the resume
+	// ignore it, so they are only left by their own buttons.
+	var NEXT = -1; // finger direction for the next page: -1 is leftwards, 1 is rightwards
+	var PAGES = Object.keys(STOPS);
+	var grip = null; // the swipe in progress
+
+	function release() {
+		grip = null;
+		if (pull) { pull = 0; kick(); }
+	}
+
+	document.addEventListener('touchstart', function(ev) {
+		release();
+		var zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+		if (!swiping || ev.touches.length !== 1 || zoomed || resumeOpen || openGroup()) return;
+		grip = { x: ev.touches[0].clientX, y: ev.touches[0].clientY, dx: 0, time: performance.now(), sideways: false };
+	}, { passive: true });
+
+	document.addEventListener('touchmove', function(ev) {
+		if (!grip) return;
+		if (ev.touches.length !== 1) { release(); return; }
+		grip.dx = ev.touches[0].clientX - grip.x;
+		var dy = ev.touches[0].clientY - grip.y;
+		if (!grip.sideways) {
+			if (Math.max(Math.abs(grip.dx), Math.abs(dy)) < 10) return;
+			if (Math.abs(grip.dx) < Math.abs(dy) * 1.2) { grip = null; return; } // an ordinary scroll
+			grip.sideways = true;
+		}
+		// The next strip leans out with the finger, stopping short of the point where it opens.
+		pull = at === 'contact' ? 0 : clamp(grip.dx * NEXT / (W * 0.4), 0, 1) * 0.38;
 		kick();
 	}, { passive: true });
+
+	document.addEventListener('touchend', function() {
+		var g = grip;
+		release();
+		if (!g || !g.sideways) return;
+		var far = Math.abs(g.dx), speed = far / Math.max(1, performance.now() - g.time);
+		if (far < Math.min(60, W * 0.15) && !(far > 24 && speed > 0.4)) return;
+		var page = PAGES[PAGES.indexOf(at) + (g.dx * NEXT > 0 ? 1 : -1)];
+		if (!page) return;
+		goTo(page, true);
+		history.replaceState(null, '', '#' + page);
+	});
+	document.addEventListener('touchcancel', release);
+
+	// A mouse plugged into a tablet, or taken away: change over without leaving the page.
+	touch.addEventListener('change', function() {
+		var page = pageAt(progress());
+		swiping = touch.matches;
+		pull = 0;
+		document.documentElement.classList.toggle('swipe', swiping);
+		layout();
+		goTo(page, false);
+	});
+
+	window.addEventListener('scroll', function() {
+		if (swiping) return;
+		stirred();
+		// Some phone browsers can still nudge a locked page: put it straight back.
+		var g = openGroup();
+		if (g && Math.abs(window.scrollY - heldY) > 2) window.scrollTo(0, heldY);
+		kick();
+	}, { passive: true });
+
+	// The scrollbar coming or going (as the page first gets its length, and as a project opens or
+	// closes) narrows the page without a resize event. Measure again, or everything is drawn slightly squeezed.
+	if (window.ResizeObserver) new ResizeObserver(function() {
+		var box = q('.stage').getBoundingClientRect();
+		if (box.width !== W || box.height !== H) keepPlace(layout);
+	}).observe(q('.stage'));
 
 	window.addEventListener('resize', function() {
 		// A phone's address bar sliding away changes the window but not the stage.
 		var box = q('.stage').getBoundingClientRect();
 		// Only the arrow moves, to stay at the bottom of what can be seen.
 		if (box.width === W && box.height === H) { placeFold(); return; }
-		// Keep the same place, including how far through the collage.
-		var p = progress(), through = reelH ? reelY() / reelH : 0;
-		layout();
-		window.scrollTo(0, p * H + (p > STOPS.photography ? reelH : through * reelH));
+		keepPlace(layout);
+	});
+
+	// The heading can wrap differently once its font arrives, which moves the collage's arrow and lengthens the project list.
+	if (document.fonts) document.fonts.addEventListener('loadingdone', function() {
+		keepPlace(function() { placeHead(); placeList(list, layers[0].textLeft); placeFold(); measureReel(); });
+		kick();
 	});
 
 	if ('scrollRestoration' in history)
 		history.scrollRestoration = 'manual';
 
 	// On load, jump straight to the right state rather than animating to it.
+	document.documentElement.classList.toggle('swipe', swiping);
 	layout();
 	if (location.hash === '#resume')
 		setResume(true);

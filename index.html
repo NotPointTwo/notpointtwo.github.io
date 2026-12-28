@@ -8,7 +8,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/style.css?v=49">
+	<link rel="stylesheet" href="css/style.css?v=56">
 </head>
 <body>
 
@@ -231,39 +231,41 @@
 				<h1>Jonathan Yim</h1>
 				<p class="lede">Product Design Engineer</p>
 			</div>
-			<button class="cue" type="button" aria-label="Scroll down to Projects">
+			<button class="cue" type="button" aria-label="Go to Projects">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7" /></svg>
 			</button>
 		</section>
 
 		<section class="layer band" id="projects" aria-label="Projects">
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
-			<div class="content">
-				<h2>We are what we make.</h2>
-				<p class="subtitle">Projects</p>
-				<div class="cards">
-					<!-- Placeholder images: put an <img> inside each .thumb to use a real picture. -->
-					<button class="card" type="button" aria-controls="proj-1"><span class="thumb"><img src="img/projects/green-wall.jpg" alt="" width="800" height="600"></span><span class="card-title">Vertical Green Wall System</span><span class="card-meta">2024 · Group</span></button>
-					<button class="card" type="button" aria-controls="proj-2"><span class="thumb"><img src="img/projects/building-block.jpg" alt="" width="800" height="600"></span><span class="card-title">3D Printed Building Unit</span><span class="card-meta">2023 · Solo</span></button>
-					<button class="card" type="button" aria-controls="proj-3"><span class="thumb"><img src="img/projects/ev-dashboard.jpg" alt="" width="800" height="600"></span><span class="card-title">Classic EV Conversion</span><span class="card-meta">Ongoing · Group</span></button>
-					<button class="card" type="button" aria-controls="proj-4"><span class="thumb"><img src="img/projects/folding-speaker.jpg" alt="" width="800" height="600"></span><span class="card-title">Passive Folding Speaker</span><span class="card-meta">2023 · Group</span></button>
-					<button class="card" type="button" aria-controls="proj-5"><span class="thumb"><img src="img/projects/mtg-tokens.jpg" alt="" width="800" height="600"></span><span class="card-title">Trading Card Accessories</span><span class="card-meta">2025 · Solo</span></button>
-					<button class="card" type="button" aria-controls="proj-6"><span class="thumb"><img src="img/projects/nikon-f2.jpg" alt="" width="800" height="600"></span><span class="card-title">Camera Accessories</span><span class="card-meta">2026 · Solo</span></button>
+			<div class="content list">
+				<div class="rows">
+					<button class="card" type="button" aria-controls="proj-1"><span class="card-title">Greener Skylines, Grounded Gardeners</span><span class="card-info"><span class="card-kind">Vertical Green Wall System</span><span class="card-meta">2024 · Group</span></span></button>
+					<button class="card" type="button" aria-controls="proj-2"><span class="card-title">Glue Not Included</span><span class="card-info"><span class="card-kind">3D Printed Building Unit</span><span class="card-meta">2023 · Solo</span></span></button>
+					<button class="card" type="button" aria-controls="proj-3"><span class="card-title">Kept Classic, No Engines</span><span class="card-info"><span class="card-kind">Classic EV Conversion</span><span class="card-meta">Ongoing · Group</span></span></button>
+					<button class="card" type="button" aria-controls="proj-4"><span class="card-title">Louder Without Landfills</span><span class="card-info"><span class="card-kind">Passive Folding Speaker</span><span class="card-meta">2023 · Group</span></span></button>
+					<button class="card" type="button" aria-controls="proj-5"><span class="card-title">Built for Fridays</span><span class="card-info"><span class="card-kind">Trading Card Accessories</span><span class="card-meta">2025 · Solo</span></span></button>
+					<button class="card" type="button" aria-controls="proj-6"><span class="card-title">Past, Present and Future Moments</span><span class="card-info"><span class="card-kind">Camera Accessories</span><span class="card-meta">2026 · Solo</span></span></button>
 				</div>
 			</div>
 		</section>
 
-		<!-- Projects sub-pages: six thinner strips beside the Projects page, one per project, that sweep open the same way. -->
+		<!-- Projects sub-pages: one per project, each sweeping out from behind the picture beside the list. -->
 		<section class="layer subs" data-for="projects" aria-label="Projects">
+			<div class="head">
+				<h2>We are what we make.</h2>
+				<p class="subtitle">Projects</p>
+			</div>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
 			<svg class="shape" aria-hidden="true"><path class="fill" /><path class="squiggle" /><path class="edge" /></svg>
-			<div class="content sub-panel" id="proj-1" role="region" tabindex="-1" aria-label="Vertical Green Wall System">
+			<div class="content sub-panel" id="proj-1" role="region" tabindex="-1" aria-label="Greener Skylines, Grounded Gardeners: Vertical Green Wall System">
 				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2024 · Group</p>
-				<h2>Vertical Green Wall System</h2>
+				<h2>Greener Skylines, Grounded Gardeners</h2>
+				<p class="kind">Vertical Green Wall System</p>
 				<p>Vertical greenery currently cannot provide the benefits it claims for cities. While capable of reducing extreme temperature fluctuations by 50%, improving local air quality and reducing cooling requirements by up to 70%, these installations lack the long-term viability in cities like Singapore.</p>
 				<p>This project, in collaboration with Chen Wa Landscape, reduces long-term installation maintenance costs. An undergraduate capstone project, this involved deep research into market landscapes, influencing factors and the user experience.</p>
 				<p>Identifying user safety, equipment constraints and excessive manpower, we developed a green wall system composed of modular units paired with a robot. The scale model was operated by a team of two, reduced maintenance time by 50% and eliminated the need for workers to operate at height.</p>
@@ -287,9 +289,10 @@
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-2" role="region" tabindex="-1" aria-label="3D Printed Building Unit">
+			<div class="content sub-panel" id="proj-2" role="region" tabindex="-1" aria-label="Glue Not Included: 3D Printed Building Unit">
 				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023 · Solo</p>
-				<h2>3D Printed Building Unit</h2>
+				<h2>Glue Not Included</h2>
+				<p class="kind">3D Printed Building Unit</p>
 				<p>The way we construct our buildings is ripe for innovation. 3D printing can streamline building construction through on-site fabrication. This project, in collaboration with Dyson, explored what a 3D printed next-generation building unit might look like.</p>
 				<p>I designed my unit to reduce the slip planes between individual units and print layers. Each unit prints without supports and clicks into place without fasteners or adhesives. Numerous rounds of destructive testing and iterative design identified weaknesses for the reinforcement of stress points.</p>
 				<p>When assembled into a tripod-like structure, the assembly could handle the load of an adult human (70kg), placing it in the top 5 of the design competition.</p>
@@ -305,9 +308,10 @@
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-3" role="region" tabindex="-1" aria-label="Classic EV Conversion">
+			<div class="content sub-panel" id="proj-3" role="region" tabindex="-1" aria-label="Kept Classic, No Engines: Classic EV Conversion">
 				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · Ongoing · Group</p>
-				<h2>Classic EV Conversion</h2>
+				<h2>Kept Classic, No Engines</h2>
+				<p class="kind">Classic EV Conversion</p>
 				<p>Electric Vehicles (EVs) are well-suited for urban commutes. With embodied carbon being an increasing concern, this project by Classic Motorworks reduces the associated embodied carbon by converting classic vehicles into EVs.</p>
 				<p>Supporting the project, I designed the dashboard for the development kit. As a plug-and-play system, the dashboard prioritises ease of assembly, troubleshooting and installation. 3D printing was used to create the dashboards for these kits, with one delivered to the United States within 3 months of correspondence.</p>
 				<p>Development is ongoing, with other vehicles planned for conversion kits. Each kit can be installed in a day with tools available to most workshops.</p>
@@ -324,9 +328,10 @@
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-4" role="region" tabindex="-1" aria-label="Passive Folding Speaker">
+			<div class="content sub-panel" id="proj-4" role="region" tabindex="-1" aria-label="Louder Without Landfills: Passive Folding Speaker">
 				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2023 · Group</p>
-				<h2>Passive Folding Speaker</h2>
+				<h2>Louder Without Landfills</h2>
+				<p class="kind">Passive Folding Speaker</p>
 				<p>Cheap electronic waste is a significant challenge in recycling. Mixed use of plastics, metals and everything in-between requires using intense mechanical or chemical processes in direct contrast to the philosophy of recycling. Cheap electronics like some Bluetooth speakers are instead sent to the landfill, where pollutants leach into the earth.</p>
 				<p>This folding horn speaker is an alternative to low-cost electronic speakers, using a horn to amplify the speakers in our phones. Intended as a souvenir made from recycled materials, it’s designed to be injection moulded from 3D printed waste. Utilising DFMA principles, the part count is reduced to 3 with fastening methods built into the geometry of the part.</p>
 				<p>Roughly the dimensions of a smartphone when folded, it provides a new lease of life for the plastic waste generated by 3D printing. The final prototype was donated to the Singapore University of Technology and Design for course reference.</p>
@@ -342,9 +347,10 @@
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-5" role="region" tabindex="-1" aria-label="Trading Card Accessories">
+			<div class="content sub-panel" id="proj-5" role="region" tabindex="-1" aria-label="Built for Fridays: Trading Card Accessories">
 				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2025 · Solo</p>
-				<h2>Trading Card Accessories</h2>
+				<h2>Built for Fridays</h2>
+				<p class="kind">Trading Card Accessories</p>
 				<h3>Magic The Gathering Tokens</h3>
 				<p>MTG is one of the oldest and deepest trading card games. With complex gameplay interactions, players often resort to dice and other household items to represent game objects. This quickly becomes overwhelming as coins, cups and peanuts become part of the board state.</p>
 				<p>These cards enhance gameplay for all players, allowing better representation of in-game interactions. Manufactured with a multi-material printer, the cards leverage the non-stick interaction between PETG and PLA to have legible hard-wearing symbols and the required part geometry.</p>
@@ -382,9 +388,10 @@
 				</div>
 				<button class="back" type="button">&larr; Back to Projects</button>
 			</div>
-			<div class="content sub-panel" id="proj-6" role="region" tabindex="-1" aria-label="Camera Accessories">
+			<div class="content sub-panel" id="proj-6" role="region" tabindex="-1" aria-label="Past, Present and Future Moments: Camera Accessories">
 				<p class="eyebrow"><button class="back-arrow" type="button" aria-label="Back to Projects">&larr;</button>Project · 2026 · Solo</p>
-				<h2>Camera Accessories</h2>
+				<h2>Past, Present and Future Moments</h2>
+				<p class="kind">Camera Accessories</p>
 				<h3>Nikon F2 Meter Retrofit</h3>
 				<p>The experience a tool offers is paramount to what we create. Film photography has seen a resurgence recently, with companies like Pentax and Kodak offering products built on yesteryear’s technology. Old cameras like the Nikon F2, manufactured in the 1970s, still function, lacking only the niceties of their modern counterparts.</p>
 				<p>This project replaces the damaged meter of the Nikon F2 with a suitable shell and mount for a modern meter. The form of the shell uses the original plate and looks as close as possible to the original form of the camera.</p>
@@ -423,60 +430,58 @@
 				<!-- Fills the window, fading out towards the arrow at the bottom, until the arrow is clicked.
 				     Folds away again with Show less, or once the visitor leaves the page. -->
 				<div class="fold">
-				<!-- Every gap between photos is the same: 1.2% of the collage's width (3% on phones).
-				     Sizes are worked out together to make that fit, so moving one photo means redoing them all.
-				     Each photo's place in the collage: left, top and width as percentages (--x --y --w),
-				     then the same again for phones (--mx --my --mw). --h and --mh are the collage's height / width.
-				     Loaded by main.js as they come near the screen (data-src). -->
-				<div class="collage" tabindex="-1" style="--h: 4.5019; --mh: 20.7082">
-					<img data-src="img/photography/dscf0395.jpg" alt="The headlight and red and yellow nose of a vintage racing car" width="1200" height="1600" style="--x: 0%; --y: 0%; --w: 24.937%; --mx: 0%; --my: 10.808%; --mw: 49.39%">
-					<img data-src="img/photography/dscf0943.jpg" alt="A white giant robot statue seen from below against a deep blue sky" width="1600" height="1067" style="--x: 26.137%; --y: 0%; --w: 49.859%; --mx: 0%; --my: 0%; --mw: 100%">
-					<img data-src="img/photography/dscf7017.jpg" alt="A glowing blue iceberg in near-black water" width="1067" height="1600" style="--x: 77.196%; --y: 0%; --w: 22.804%; --mx: 0%; --my: 3.365%; --mw: 49.39%">
-					<img data-src="img/photography/dscf3832.jpg" alt="Six propeller planes flying in formation, trailing smoke" width="1067" height="1600" style="--x: 0%; --y: 7.652%; --w: 22.65%; --mx: 0%; --my: 79.425%; --mw: 45.655%">
-					<img data-src="img/photography/dscf0440.jpg" alt="Electricity pylons at dusk seen through a rainy windscreen" width="1200" height="1600" style="--x: 23.85%; --y: 7.652%; --w: 25.473%; --mx: 48.655%; --my: 79.425%; --mw: 51.345%">
-					<img data-src="img/photography/dscf0339.jpg" alt="A wet road with a red kiosk and street lamps under a grey sky" width="1200" height="1600" style="--x: 50.523%; --y: 7.652%; --w: 25.473%; --mx: 0%; --my: 69.284%; --mw: 50.369%">
-					<img data-src="img/photography/dscf5545.jpg" alt="A singer performing in warm red light" width="534" height="800" style="--x: 77.196%; --y: 7.862%; --w: 22.804%; --mx: 52.39%; --my: 6.954%; --mw: 47.61%">
-					<img data-src="img/photography/dscf5926.jpg" alt="A green tiled building with iron balconies" width="534" height="800" style="--x: 0%; --y: 15.463%; --w: 23.568%; --mx: 58.72%; --my: 43.3%; --mw: 41.28%">
-					<img data-src="img/photography/dscf7476.jpg" alt="A single rock casting a long shadow on a snow slope" width="1067" height="1600" style="--x: 24.768%; --y: 15.463%; --w: 23.546%; --mx: 0%; --my: 96.488%; --mw: 48.5%">
-					<img data-src="img/photography/dscf0628.jpg" alt="The silver bonnet of a classic Jaguar" width="1200" height="1600" style="--x: 49.515%; --y: 15.463%; --w: 26.481%; --mx: 0%; --my: 72.672%; --mw: 50.369%">
-					<img data-src="img/photography/dscf5959.jpg" alt="Looking down into a crowded bookshop with red lanterns" width="534" height="800" style="--x: 77.196%; --y: 15.718%; --w: 22.804%; --mx: 58.72%; --my: 49.562%; --mw: 41.28%">
-					<img data-src="img/photography/l100259.jpg" alt="The wheel arch of a white concept car" width="1069" height="1600" style="--x: 0%; --y: 23.573%; --w: 18.056%; --mx: 0%; --my: 82.876%; --mw: 48.545%">
-					<img data-src="img/photography/dscf6353.jpg" alt="A red pagoda framed by leaves" width="1067" height="1600" style="--x: 19.256%; --y: 23.573%; --w: 18.022%; --mx: 51.5%; --my: 96.488%; --mw: 48.5%">
-					<img data-src="img/photography/l1000402.jpg" alt="Dancers in a spotlight on a dark stage" width="1600" height="1067" style="--x: 38.479%; --y: 23.573%; --w: 40.525%; --mx: 0%; --my: 29.669%; --mw: 100%">
-					<img data-src="img/photography/dscf4658.jpg" alt="A person leaning in a phone booth at night" width="534" height="800" style="--x: 80.204%; --y: 23.573%; --w: 19.796%; --mx: 58.72%; --my: 46.431%; --mw: 41.28%">
-					<img data-src="img/photography/dscf4631.jpg" alt="A potted tree in a lit corner window at night" width="534" height="800" style="--x: 0%; --y: 29.842%; --w: 18.617%; --mx: 52.39%; --my: 10.544%; --mw: 47.61%">
-					<img data-src="img/photography/dscf5165.jpg" alt="A curly brown puppy looking down through stair railings" width="1600" height="1067" style="--x: 19.817%; --y: 29.842%; --w: 39.37%; --mx: 0%; --my: 36.801%; --mw: 100%">
-					<img data-src="img/photography/dscf4422.jpg" alt="A lone figure at the top of a long footbridge ramp" width="534" height="800" style="--x: 60.387%; --y: 29.842%; --w: 18.617%; --mx: 0%; --my: 44.342%; --mw: 55.72%">
-					<img data-src="img/photography/dscf5149.jpg" alt="The windscreen and wing mirror of a silver classic car" width="1067" height="1600" style="--x: 80.204%; --y: 30.427%; --w: 19.796%; --mx: 58.72%; --my: 40.166%; --mw: 41.28%">
-					<img data-src="img/photography/dscf0411.jpg" alt="The orange and green side of a number 55 racing car" width="1600" height="1200" style="--x: 19.817%; --y: 35.941%; --w: 39.37%; --mx: 0%; --my: 33.034%; --mw: 100%">
-					<img data-src="img/photography/dscf6174.jpg" alt="A tall white statue against a deep blue sky" width="534" height="800" style="--x: 0%; --y: 36.304%; --w: 18.617%; --mx: 0%; --my: 40.166%; --mw: 55.72%">
-					<img data-src="img/photography/dscf5413.jpg" alt="A man standing beneath a row of tall stone arches" width="534" height="800" style="--x: 60.387%; --y: 36.304%; --w: 18.617%; --mx: 52.871%; --my: 58.174%; --mw: 47.129%">
-					<img data-src="img/photography/dscf5452.jpg" alt="Terracotta rooftops packed together across a city" width="1067" height="1600" style="--x: 80.204%; --y: 37.287%; --w: 19.796%; --mx: 51.545%; --my: 82.876%; --mw: 48.455%">
-					<img data-src="img/photography/dscf6155.jpg" alt="Houses below blue mountains and a bank of cloud" width="534" height="800" style="--x: 0%; --y: 42.766%; --w: 23.966%; --mx: 51.5%; --my: 26.015%; --mw: 48.5%">
-					<img data-src="img/photography/dscf7646.jpg" alt="Low cloud over a dark sea" width="1600" height="1067" style="--x: 25.166%; --y: 42.766%; --w: 53.838%; --mx: 0%; --my: 14.133%; --mw: 100%">
-					<img data-src="img/photography/dscf4824.jpg" alt="A long pier reaching into a calm bay" width="1067" height="1600" style="--x: 80.204%; --y: 44.148%; --w: 19.796%; --mx: 0%; --my: 91.823%; --mw: 62.424%">
-					<img data-src="img/photography/dscf2215.jpg" alt="Ruined stone walls and columns under a cloudy sky" width="1600" height="1067" style="--x: 0%; --y: 51.008%; --w: 35.489%; --mx: 0%; --my: 76.059%; --mw: 100%">
-					<img data-src="img/photography/dscf4895.jpg" alt="Sunlight cutting across a narrow street of coloured buildings" width="1067" height="1600" style="--x: 36.689%; --y: 51.008%; --w: 29.234%; --mx: 53.369%; --my: 65.495%; --mw: 46.631%">
-					<img data-src="img/photography/dscf0700.jpg" alt="City buildings rising behind a shaded garden" width="1200" height="1600" style="--x: 67.122%; --y: 51.008%; --w: 32.878%; --mx: 0%; --my: 54.616%; --mw: 49.871%">
-					<img data-src="img/photography/dscf0399.jpg" alt="A white and red single-seater racing car, head on" width="1600" height="1200" style="--x: 0%; --y: 56.532%; --w: 35.489%; --mx: 0%; --my: 61.728%; --mw: 100%">
-					<img data-src="img/photography/dscf5781.jpg" alt="A long library reading room lined with bookshelves" width="534" height="800" style="--x: 36.689%; --y: 61.012%; --w: 20.509%; --mx: 0%; --my: 48.518%; --mw: 55.72%">
-					<img data-src="img/photography/dscf7740.jpg" alt="A brick house and golden willow reflected in still water" width="1067" height="1600" style="--x: 58.398%; --y: 61.012%; --w: 20.49%; --mx: 0%; --my: 7.087%; --mw: 49.39%">
-					<img data-src="img/photography/dscf5395.jpg" alt="A tilted view of a yellow building with white windows" width="534" height="800" style="--x: 80.088%; --y: 61.012%; --w: 19.912%; --mx: 59.811%; --my: 20.23%; --mw: 40.189%">
-					<img data-src="img/photography/dscf5334.jpg" alt="A bright window seen from a dark living room" width="1067" height="1600" style="--x: 0%; --y: 62.71%; --w: 35.489%; --mx: 0%; --my: 21.757%; --mw: 56.811%">
-					<img data-src="img/photography/dscf5871.jpg" alt="A wooden boat moored on a wide river" width="534" height="800" style="--x: 80.088%; --y: 67.905%; --w: 19.912%; --mx: 0%; --my: 65.495%; --mw: 50.369%">
-					<img data-src="img/photography/dscf0295.jpg" alt="A white taxi on a curving timber-decked forecourt" width="1200" height="1600" style="--x: 36.689%; --y: 68.104%; --w: 21.702%; --mx: 59.811%; --my: 17.498%; --mw: 40.189%">
-					<img data-src="img/photography/dscf5633.jpg" alt="A yellow funicular tram in a shaded alley" width="1067" height="1600" style="--x: 59.591%; --y: 68.104%; --w: 19.297%; --mx: 0%; --my: 57.972%; --mw: 49.871%">
-					<img data-src="img/photography/dscf0793.jpg" alt="A misty sea cliff in black and white, in a tall narrow frame" width="591" height="1600" style="--x: 0%; --y: 74.798%; --w: 15.842%; --mx: 65.424%; --my: 91.823%; --mw: 34.576%">
-					<img data-src="img/photography/dscf5764.jpg" alt="A person walking through a vaulted stone cloister" width="1067" height="1600" style="--x: 17.042%; --y: 74.798%; --w: 28.601%; --mx: 53.369%; --my: 72.538%; --mw: 46.631%">
-					<img data-src="img/photography/dscf5078.jpg" alt="The dark, sharp corner of a modern building against a grey sky" width="534" height="800" style="--x: 46.844%; --y: 74.798%; --w: 24.466%; --mx: 0%; --my: 26.015%; --mw: 48.5%">
-					<img data-src="img/photography/img_5743.jpg" alt="A duck leaving a dark trail across bright green water" width="1200" height="1600" style="--x: 72.51%; --y: 74.798%; --w: 27.49%; --mx: 59.811%; --my: 23.283%; --mw: 40.189%">
-					<img data-src="img/photography/dscf7879.jpg" alt="A snow-covered park with bare trees under a blue sky" width="1600" height="1067" style="--x: 46.844%; --y: 83.206%; --w: 53.156%; --mx: 0%; --my: 88.458%; --mw: 100%">
-					<img data-src="img/photography/dscf7282.jpg" alt="A snow-covered mountain ridge under drifting cloud" width="1067" height="1600" style="--x: 0%; --y: 84.591%; --w: 22.211%; --mx: 53.369%; --my: 69.016%; --mw: 46.631%">
-					<img data-src="img/photography/dscf5372.jpg" alt="Low sun across a quiet city street corner" width="534" height="800" style="--x: 23.411%; --y: 84.591%; --w: 22.232%; --mx: 52.39%; --my: 3.365%; --mw: 47.61%">
-					<img data-src="img/photography/dscf6343.jpg" alt="A wooden shrine building among tall trees" width="1067" height="1600" style="--x: 46.844%; --y: 91.347%; --w: 25.978%; --mx: 0%; --my: 17.498%; --mw: 56.811%">
-					<img data-src="img/photography/dscf7774.jpg" alt="A person and a small dog on a grey, misty beach" width="1067" height="1600" style="--x: 74.022%; --y: 91.347%; --w: 25.978%; --mx: 52.871%; --my: 54.616%; --mw: 47.129%">
-					<img data-src="img/photography/dscf0801.jpg" alt="A path along misty sea cliffs with a lighthouse offshore, in black and white" width="1600" height="591" style="--x: 0%; --y: 92.256%; --w: 45.644%; --mx: 0%; --my: 86.529%; --mw: 100%">
-					<img data-src="img/photography/dscf3568.jpg" alt="A fighter jet climbing past the edge of a cloud" width="1600" height="589" style="--x: 0%; --y: 96.268%; --w: 45.644%; --mx: 0%; --my: 52.694%; --mw: 100%">
+				<!-- js/collage.js shuffles and places these on every visit, to suit the width of the screen. Similar
+				     photos share a data-kind, which keeps them apart. The four marked data-lead always come first. Adding or removing one means making new
+				     templates: see the top of that file. Loaded by main.js as they come near the screen (data-src). -->
+				<div class="collage" tabindex="-1">
+					<img data-lead data-src="img/photography/dscf0395.jpg" alt="The headlight and red and yellow nose of a vintage racing car" width="1200" height="1600" data-kind="car">
+					<img data-lead data-src="img/photography/dscf0943.jpg" alt="A white giant robot statue seen from below against a deep blue sky" width="1600" height="1067">
+					<img data-src="img/photography/dscf7017.jpg" alt="A glowing blue iceberg in near-black water" width="1067" height="1600" data-kind="ice">
+					<img data-src="img/photography/dscf3832.jpg" alt="Six propeller planes flying in formation, trailing smoke" width="1067" height="1600" data-kind="air">
+					<img data-src="img/photography/dscf0440.jpg" alt="Electricity pylons at dusk seen through a rainy windscreen" width="1200" height="1600">
+					<img data-src="img/photography/dscf0339.jpg" alt="A wet road with a red kiosk and street lamps under a grey sky" width="1200" height="1600">
+					<img data-src="img/photography/dscf5545.jpg" alt="A singer performing in warm red light" width="534" height="800">
+					<img data-src="img/photography/dscf5926.jpg" alt="A green tiled building with iron balconies" width="534" height="800" data-kind="bld">
+					<img data-src="img/photography/dscf7476.jpg" alt="A single rock casting a long shadow on a snow slope" width="1067" height="1600" data-kind="ice">
+					<img data-src="img/photography/dscf0628.jpg" alt="The silver bonnet of a classic Jaguar" width="1200" height="1600" data-kind="car">
+					<img data-src="img/photography/dscf5959.jpg" alt="Looking down into a crowded bookshop with red lanterns" width="534" height="800">
+					<img data-src="img/photography/l100259.jpg" alt="The wheel arch of a white concept car" width="1069" height="1600" data-kind="car">
+					<img data-src="img/photography/dscf6353.jpg" alt="A red pagoda framed by leaves" width="1067" height="1600" data-kind="jp">
+					<img data-lead data-src="img/photography/l1000402.jpg" alt="Dancers in a spotlight on a dark stage" width="1600" height="1067">
+					<img data-src="img/photography/dscf4658.jpg" alt="A person leaning in a phone booth at night" width="534" height="800">
+					<img data-src="img/photography/dscf4631.jpg" alt="A potted tree in a lit corner window at night" width="534" height="800">
+					<img data-src="img/photography/dscf5165.jpg" alt="A curly brown puppy looking down through stair railings" width="1600" height="1067">
+					<img data-src="img/photography/dscf4422.jpg" alt="A lone figure at the top of a long footbridge ramp" width="534" height="800">
+					<img data-src="img/photography/dscf5149.jpg" alt="The windscreen and wing mirror of a silver classic car" width="1067" height="1600" data-kind="car">
+					<img data-src="img/photography/dscf0411.jpg" alt="The orange and green side of a number 55 racing car" width="1600" height="1200" data-kind="car">
+					<img data-src="img/photography/dscf6174.jpg" alt="A tall white statue against a deep blue sky" width="534" height="800">
+					<img data-src="img/photography/dscf5413.jpg" alt="A man standing beneath a row of tall stone arches" width="534" height="800" data-kind="arch">
+					<img data-src="img/photography/dscf5452.jpg" alt="Terracotta rooftops packed together across a city" width="1067" height="1600" data-kind="bld">
+					<img data-src="img/photography/dscf6155.jpg" alt="Houses below blue mountains and a bank of cloud" width="534" height="800">
+					<img data-src="img/photography/dscf7646.jpg" alt="Low cloud over a dark sea" width="1600" height="1067">
+					<img data-src="img/photography/dscf4824.jpg" alt="A long pier reaching into a calm bay" width="1067" height="1600">
+					<img data-src="img/photography/dscf2215.jpg" alt="Ruined stone walls and columns under a cloudy sky" width="1600" height="1067">
+					<img data-src="img/photography/dscf4895.jpg" alt="Sunlight cutting across a narrow street of coloured buildings" width="1067" height="1600" data-kind="bld">
+					<img data-src="img/photography/dscf0700.jpg" alt="City buildings rising behind a shaded garden" width="1200" height="1600">
+					<img data-src="img/photography/dscf0399.jpg" alt="A white and red single-seater racing car, head on" width="1600" height="1200" data-kind="car">
+					<img data-src="img/photography/dscf5781.jpg" alt="A long library reading room lined with bookshelves" width="534" height="800">
+					<img data-src="img/photography/dscf7740.jpg" alt="A brick house and golden willow reflected in still water" width="1067" height="1600">
+					<img data-src="img/photography/dscf5395.jpg" alt="A tilted view of a yellow building with white windows" width="534" height="800" data-kind="bld">
+					<img data-src="img/photography/dscf5334.jpg" alt="A bright window seen from a dark living room" width="1067" height="1600">
+					<img data-src="img/photography/dscf5871.jpg" alt="A wooden boat moored on a wide river" width="534" height="800">
+					<img data-src="img/photography/dscf0295.jpg" alt="A white taxi on a curving timber-decked forecourt" width="1200" height="1600">
+					<img data-src="img/photography/dscf5633.jpg" alt="A yellow funicular tram in a shaded alley" width="1067" height="1600">
+					<img data-src="img/photography/dscf0793.jpg" alt="A misty sea cliff in black and white, in a tall narrow frame" width="591" height="1600" data-kind="cliff">
+					<img data-src="img/photography/dscf5764.jpg" alt="A person walking through a vaulted stone cloister" width="1067" height="1600" data-kind="arch">
+					<img data-src="img/photography/dscf5078.jpg" alt="The dark, sharp corner of a modern building against a grey sky" width="534" height="800" data-kind="bld">
+					<img data-lead data-src="img/photography/img_5743.jpg" alt="A duck leaving a dark trail across bright green water" width="1200" height="1600">
+					<img data-src="img/photography/dscf7879.jpg" alt="A snow-covered park with bare trees under a blue sky" width="1600" height="1067" data-kind="ice">
+					<img data-src="img/photography/dscf7282.jpg" alt="A snow-covered mountain ridge under drifting cloud" width="1067" height="1600" data-kind="ice">
+					<img data-src="img/photography/dscf5372.jpg" alt="Low sun across a quiet city street corner" width="534" height="800" data-kind="bld">
+					<img data-src="img/photography/dscf6343.jpg" alt="A wooden shrine building among tall trees" width="1067" height="1600" data-kind="jp">
+					<img data-src="img/photography/dscf7774.jpg" alt="A person and a small dog on a grey, misty beach" width="1067" height="1600">
+					<img data-src="img/photography/dscf0801.jpg" alt="A path along misty sea cliffs with a lighthouse offshore, in black and white" width="1600" height="591" data-kind="cliff">
+					<img data-src="img/photography/dscf3568.jpg" alt="A fighter jet climbing past the edge of a cloud" width="1600" height="589" data-kind="air">
 				</div>
 					<button class="fold-open" type="button" aria-label="Show all photos">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7" /></svg>
@@ -505,6 +510,7 @@
 	<!-- Gives the page its scroll length; height is set by main.js. -->
 	<div class="track" aria-hidden="true"></div>
 
-	<script src="js/main.js?v=48"></script>
+	<script src="js/collage.js?v=3"></script>
+	<script src="js/main.js?v=53"></script>
 </body>
 </html>
