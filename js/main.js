@@ -15,7 +15,7 @@
 	through to the end (scrolling back plays it in reverse).
 
 	On touch screens nothing scrolls between pages: a sideways swipe moves one page
-	(left for the next, right for the previous). See "Swiping" below.
+	(right for the next, left for the previous). See "Swiping" below.
 */
 
 (function() {
@@ -60,8 +60,8 @@
 	// the next page's strip leans out as a warning.
 	// The picture beside the project list shows one project at a time. focus is the point (0 to 1
 	// across the photo) kept in the middle of the picture. zoom enlarges a photo from its top edge, which
-	// moves its subject down, clear of the heading.
-	var PHOTOS = [{ src: 'img/projects/list/green-wall.jpg?v=1', focus: 0.52 }, { src: 'img/projects/list/building-block.jpg?v=1', focus: 0.47 }, { src: 'img/projects/list/ev-dashboard.jpg?v=1', focus: 0.45, zoom: 1.1 }, { src: 'img/projects/list/folding-speaker.jpg?v=1', focus: 0.51 }, { src: 'img/projects/list/mtg-tokens.jpg?v=1', focus: 0.48, zoom: 1.16 }, { src: 'img/projects/list/nikon-f2.jpg?v=1', focus: 0.48 }];
+	// moves its subject down, clear of the heading. note is small print at the foot of the picture.
+	var PHOTOS = [{ src: 'img/projects/list/green-wall.jpg?v=1', focus: 0.52, note: 'Concept render made with AI' }, { src: 'img/projects/list/building-block.jpg?v=1', focus: 0.47 }, { src: 'img/projects/list/ev-dashboard.jpg?v=1', focus: 0.45, zoom: 1.1, note: 'Visualisation made with AI' }, { src: 'img/projects/list/folding-speaker.jpg?v=1', focus: 0.51 }, { src: 'img/projects/list/mtg-tokens.jpg?v=1', focus: 0.48, zoom: 1.16 }, { src: 'img/projects/list/nikon-f2.jpg?v=1', focus: 0.48 }];
 	var HOLD = 5000;  // ms each project stays before the next sweeps in
 	var CYCLE = 1500; // ms for that sweep
 	var PICK = 550;   // ms for the sweep when a project is pointed at
@@ -119,10 +119,19 @@
 		var clip = node('path', {}, node('clipPath', { id: 'show' }, svg));
 		var column = node('g', { 'clip-path': 'url(#show)' }, svg);
 		var stack = node('g', {}, column);
+		var shade = node('linearGradient', { id: 'note-shade', x1: 0, y1: 0, x2: 0, y2: 1 }, svg);
+		node('stop', { offset: 0, 'stop-color': '#000', 'stop-opacity': 0 }, shade);
+		node('stop', { offset: 1, 'stop-color': '#000', 'stop-opacity': 0.7 }, shade);
 		var photos = PHOTOS.map(function(cfg, j) {
 			var cut = node('path', {}, node('clipPath', { id: 'show-' + j }, svg));
 			var g = node('g', { 'clip-path': 'url(#show-' + j + ')' }, stack);
-			return { cfg: cfg, clip: cut, g: g, img: node('image', { preserveAspectRatio: 'none' }, g), ratio: 1, ready: false };
+			var p = { cfg: cfg, clip: cut, g: g, img: node('image', { preserveAspectRatio: 'none' }, g), ratio: 1, ready: false };
+			if (cfg.note) {
+				p.note = node('g', { 'class': 'note' }, g);
+				p.shade = node('rect', { fill: 'url(#note-shade)' }, p.note);
+				p.text = node('text', {}, p.note);
+			}
+			return p;
 		});
 		var hit = document.createElement('div'); // notices the mouse over the picture
 		hit.className = 'hit';
@@ -458,6 +467,37 @@
 
 	// The picture beside the list. The next project's photo sweeps across it behind a slanted edge, as pages do.
 	// As Projects opens, the picture slides out from beside the page strips, just behind the page's colour.
+	// The small print on a picture, wrapped to the picture's width. It fades as the picture folds into a strip.
+	function drawNote(p, g, x, fold) {
+		p.note.setAttribute('opacity', p.ready ? clamp(1 - fold * 3, 0, 1) : 0);
+		var foot = Math.min(H, window.innerHeight), size = clamp(g.wide * 0.03, 10, 14), gap = clamp(g.wide * 0.04, 6, 18);
+		var key = [g.wide, foot, H, size, document.fonts && document.fonts.status].join();
+		if (key !== p.key) {
+			p.key = key;
+			p.text.textContent = '';
+			p.text.setAttribute('font-size', size);
+			var lines = [], line = node('tspan', {}, p.text);
+			p.cfg.note.split(' ').forEach(function(word) {
+				var before = line.textContent;
+				line.textContent = before ? before + ' ' + word : word;
+				if (before && line.getComputedTextLength() > g.wide - gap * 2) {
+					line.textContent = before;
+					lines.push(line);
+					line = node('tspan', {}, p.text);
+					line.textContent = word;
+				}
+			});
+			lines.push(line);
+			lines.forEach(function(l, i) {
+				l.setAttribute('x', gap);
+				l.setAttribute('y', f(foot - gap - (lines.length - 1 - i) * size * 1.25));
+			});
+			var tall = lines.length * size * 1.25 + gap * 2 + size * 1.5;
+			[['x', 0], ['y', f(foot - tall)], ['width', f(g.wide)], ['height', f(tall + H - foot)]].forEach(function(a) { p.shade.setAttribute(a[0], a[1]); });
+		}
+		p.note.setAttribute('transform', 'translate(' + f(x) + ' 0)');
+	}
+
 	function drawShow(g, fold) {
 		var s = g.show, out = ease(clamp((g.band.t - 0.2) / 0.8, 0, 1));
 		var w = g.wide + (g.thin - g.wide) * fold, L = g.start, R = L + w * out, slid = w * (1 - out);
@@ -469,6 +509,7 @@
 			var zoom = p.cfg.zoom || 1, iw = Math.max(H * p.ratio, g.wide) * zoom, ih = iw / p.ratio;
 			var x = clamp(L + w / 2 - iw * p.cfg.focus, L + w - iw, L);
 			[['x', x - slid], ['y', (H - ih / zoom) / 2], ['width', iw], ['height', ih]].forEach(function(a) { p.img.setAttribute(a[0], f(a[1])); });
+			if (p.note) drawNote(p, g, L - slid, fold);
 			var S = H * Math.tan(SLANT_DEG * Math.PI / 180), e = j === s.next ? ease(s.t) : 1;
 			var top = L + (w + S + 2) * e, foot = top - S * Math.sin(Math.PI * e);
 			p.clip.setAttribute('d', j === s.next ? 'M' + f(L - S) + ' -1L' + f(top) + ' -1L' + f(foot) + ' ' + f(H + 1) + 'L' + f(L - S) + ' ' + f(H + 1) + 'Z' : 'M-1 -1H' + f(W + 1) + 'V' + f(H + 1) + 'H-1Z');
@@ -981,7 +1022,7 @@
 
 	// Swiping. One swipe moves one page, however long or fast it is. Project pages and the resume
 	// ignore it, so they are only left by their own buttons.
-	var NEXT = -1; // finger direction for the next page: -1 is leftwards, 1 is rightwards
+	var NEXT = 1; // finger direction for the next page: -1 is leftwards, 1 is rightwards
 	var PAGES = Object.keys(STOPS);
 	var grip = null; // the swipe in progress
 
@@ -1054,8 +1095,8 @@
 	window.addEventListener('resize', function() {
 		// A phone's address bar sliding away changes the window but not the stage.
 		var box = q('.stage').getBoundingClientRect();
-		// Only the arrow moves, to stay at the bottom of what can be seen.
-		if (box.width === W && box.height === H) { placeFold(); return; }
+		// Only the arrow and the pictures' small print move, to stay at the bottom of what can be seen.
+		if (box.width === W && box.height === H) { placeFold(); kick(); return; }
 		keepPlace(layout);
 	});
 

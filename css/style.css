@@ -187,8 +187,8 @@ body.sub-open .shape .fill { pointer-events: none; }
 	50% { transform: translateY(5px); }
 }
 
-/* Touch screens (main.js adds .swipe): the arrow points the way to swipe, towards the strips. */
-.swipe .cue { transform: rotate(90deg); }
+/* Touch screens (main.js adds .swipe): the arrow points the way to swipe, the way the strips open. */
+.swipe .cue { transform: rotate(-90deg); }
 
 @media (prefers-reduced-motion: reduce) {
 	.cue svg { animation: none; }
@@ -218,6 +218,8 @@ body.sub-open .shape .fill { pointer-events: none; }
 
 /* Stays above a project page sweeping out from behind it. */
 .show { z-index: 13; pointer-events: none; }
+
+.note text { fill: #fff; font-family: inherit; }
 
 .hit { position: absolute; z-index: 15; top: 0; height: 100%; cursor: pointer; pointer-events: auto; }
 body.sub-open .hit { pointer-events: none; }
@@ -318,6 +320,20 @@ body.sub-open .hit { pointer-events: none; }
 .gallery { margin-top: 2rem; }
 
 .gallery-row { display: flex; gap: 0.8rem; margin-bottom: 0.8rem; }
+
+	/* A picture with small print at its foot. */
+	.gallery figure { position: relative; flex: var(--r) 1 0; min-width: 0; margin: 0; }
+	.gallery figure img { display: block; width: 100%; margin: 0; }
+	.gallery figcaption {
+		position: absolute;
+		inset: auto 0 0;
+		padding: 1.6rem 0.7rem 0.5rem;
+		font-size: 0.75rem;
+		line-height: 1.25;
+		color: #fff;
+		background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+		border-radius: 0 0 4px 4px;
+	}
 
 	.gallery img, .gallery video {
 		flex: var(--r) 1 0;
@@ -637,6 +653,8 @@ body.sub-open .hit { pointer-events: none; }
 	/* One picture per line on a phone. */
 	.gallery-row { display: block; margin: 0; }
 	.gallery img, .gallery video { display: block; width: 100%; margin-bottom: 0.8rem; }
+	.gallery figure { margin-bottom: 0.8rem; }
+	.gallery figure img { margin-bottom: 0; }
 }
 
 .track { width: 1px; }
