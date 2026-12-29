@@ -462,7 +462,7 @@ body.sub-open .hit { pointer-events: none; }
 /* ---------- Contact ---------- */
 
 .big-link {
-	font-size: clamp(1.4rem, 3.4vw, 2.6rem);
+	font-size: clamp(1rem, min(max(1.4rem, 3.4vw), 5.3vw), 2.6rem); /* small enough to keep the address on one line on phones */
 	text-decoration-thickness: 2px;
 	text-underline-offset: 6px;
 	word-break: break-word;
@@ -509,7 +509,8 @@ body.sub-open .hit { pointer-events: none; }
 	body.resume-open { overflow: hidden; }
 
 .resume-inner {
-	max-width: 52rem;
+	--out: clamp(0rem, 100vw - 53rem, 8.2em);
+	max-width: calc(52rem + var(--out));
 	padding: calc(var(--pad) * 2 + 24px) var(--pad) var(--pad);
 	opacity: 0;
 	transform: translateX(24px);
@@ -546,6 +547,35 @@ body.sub-open .hit { pointer-events: none; }
 
 	.entries .when { opacity: 0.75; }
 	.entries .role { font-style: italic; }
+	/* The country sits at the right edge of the column, joined to the name by a dotted line. The line runs
+	   the full width through the middle of the first line, and the words cover it with the page's colour, so it
+	   starts where the words end even when a long name wraps. */
+	.entries .org { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+	.entries .org::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: calc(0.817em + 1px); /* halfway up the capitals */
+		border-bottom: 2px dotted rgba(22, 22, 22, 0.45);
+	}
+	.entries .name > span,
+	.entries .place { position: relative; background: rgb(168, 175, 182); }
+	.entries .name > span { padding-right: 0.4em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+	.entries .place { flex: none; padding-left: 0.4em; font-weight: 400; }
+	.entries .joint { margin-top: 0.4rem; } /* second school of a joint degree */
+
+/* Justified like the project pages, with long words hyphenated to avoid wide gaps. */
+.resume-inner > p:not(.eyebrow, .resume-links),
+.points li {
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+	hyphenate-limit-chars: 6 3 3;
+}
+
+/* The locations sit in a margin of their own to the right of the text, where the window has room for it. */
+.entries .role,
+.points li { margin-right: calc(var(--out) * 0.8); }
 
 .points { padding-left: 1.1rem; list-style: disc; }
 	.points li { margin-top: 0.3rem; }
