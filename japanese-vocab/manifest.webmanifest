@@ -1,0 +1,10 @@
+{
+  "name": "Japanese Vocab",
+  "short_name": "単語",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#f7f3ec",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
