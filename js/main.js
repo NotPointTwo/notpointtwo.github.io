@@ -988,6 +988,27 @@
 		});
 	});
 
+	// Drop-down menus: open while a mouse is over them, or while the keyboard is on them. Clicking
+	// or tapping the heading shuts an open menu and opens a shut one; picking a project shuts it.
+	document.querySelectorAll('.nav-item').forEach(function(item) {
+		function show(open) { item.classList.toggle('open', open); }
+
+		item.addEventListener('pointerenter', function(ev) { if (ev.pointerType !== 'touch') show(true); });
+		item.addEventListener('pointerleave', function(ev) { if (ev.pointerType !== 'touch') show(false); });
+		item.addEventListener('focusin', function(ev) { if (ev.target.matches(':focus-visible')) show(true); });
+		item.addEventListener('focusout', function(ev) {
+			if (ev.relatedTarget && !item.contains(ev.relatedTarget)) show(false);
+		});
+		item.querySelector('a[data-stop]').addEventListener('click', function() {
+			show(!item.classList.contains('open'));
+		});
+		item.querySelectorAll('.nav-menu a').forEach(function(a) {
+			a.addEventListener('click', function() { show(false); });
+		});
+		document.addEventListener('pointerdown', function(ev) { if (!item.contains(ev.target)) show(false); });
+		document.addEventListener('keydown', function(ev) { if (ev.key === 'Escape') show(false); });
+	});
+
 	// Resume: a grey page that sweeps in from off the right of the screen over everything.
 	var resume = q('#resume');
 	var resumeLink = q('.nav a[data-resume]');
